@@ -15,7 +15,7 @@ export default async function handler(req, res) {
       {
         method: 'POST',
         headers: {
-          'Authorization': `Bearer ${process.env.VPN_API_KEY}`,
+          'Authorization': `Bearer ${process.env.ARCANE_VPN_KEY}`,
           'Content-Type': 'application/json'
         },
         body: JSON.stringify({ user_id, days })
