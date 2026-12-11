@@ -6,15 +6,15 @@ export default async function handler(req, res) {
     });
   }
 
-  const userId = req.query.user_id;
+  const userId = String(req.query.user_id || '');
 
-  if (!userId || !/^\d+$/.test(String(userId))) {
+  if (!/^\d+$/.test(userId)) {
     return res.status(400).json({
       error: 'Некорректный Telegram ID'
     });
   }
 
-  const apiKey = process.env.ARCANE_VPN_KEY;
+  const apiKey = process.env.ARCANE_VPN_KEY?.trim();
 
   if (!apiKey) {
     return res.status(500).json({
@@ -23,30 +23,47 @@ export default async function handler(req, res) {
   }
 
   try {
-    const response = await fetch(
-      `https://arcane.makhkets.ru/panel/api/v1/customers/${userId}`,
-      {
-        method: 'GET',
-        headers: {
-          Authorization: `Bearer ${apiKey}`,
-          Accept: 'application/json'
-        }
-      }
-    );
+    const url =
+      `https://arcane.makhkets.ru/panel/api/v1/customers/${encodeURIComponent(userId)}`;
 
-    const data = await response.json();
+    const response = await fetch(url, {
+      method: 'GET',
+      headers: {
+        Authorization: `Bearer ${apiKey}`,
+        Accept: 'application/json'
+      }
+    });
+
+    const raw = await response.text();
+
+    let data;
+
+    try {
+      data = JSON.parse(raw);
+    } catch {
+      console.error('ARCANE API returned non-JSON response. Status:', response.status);
+
+      return res.status(502).json({
+        error: 'VPN-сервер вернул некорректный ответ'
+      });
+    }
 
     if (!response.ok) {
+      console.error('ARCANE API error:', response.status, data);
+
       return res.status(response.status).json({
-        error: data.error || 'Не удалось получить данные клиента'
+        error: data.error || 'Ошибка VPN API',
+        upstream_status: response.status
       });
     }
 
     return res.status(200).json(data);
 
   } catch (error) {
-    return res.status(500).json({
-      error: 'Ошибка соединения с VPN API'
+    console.error('Account API error:', error);
+
+    return res.status(502).json({
+      error: 'Не удалось связаться с VPN-сервером'
     });
   }
 }
