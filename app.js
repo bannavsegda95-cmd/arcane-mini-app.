@@ -97,8 +97,14 @@ async function loadAccount() {
 
   try {
     const response = await fetch(
-      `/api/account?user_id=${encodeURIComponent(u.id)}`
-    );
+  `https://arcane-mini-app.vercel.app/api/account?user_id=${encodeURIComponent(u.id)}`,
+  {
+    method: 'GET',
+    headers: {
+      'Accept': 'application/json'
+    }
+  }
+);
 
     const data = await response.json();
 
