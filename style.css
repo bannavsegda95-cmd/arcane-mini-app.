@@ -421,13 +421,19 @@ button {
   line-height: 1;
 }
 
+
 .nav-icon {
-  font-size: 23px;
-  line-height: 1;
-  color: inherit;
-  font-weight: 400;
+  width: 23px;
+  height: 23px;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  color: #92939A;
+  transition: color 0.2s ease;
 }
 
 .tab.active .nav-icon {
-  color: var(--gold-light);
+  color: #D0B77F;
 }
+
