@@ -38,6 +38,8 @@ if (u) {
   document.getElementById('username').textContent =
     [u.first_name, u.last_name].filter(Boolean).join(' ') ||
     'Пользователь Telegram';
+
+  console.log('ARCANE Telegram ID:', u.id);
 }
 
 document.getElementById('device').textContent =
