@@ -411,3 +411,12 @@ button {
     font-size: 8px;
   }
 }
+
+.arrow {
+  color: #B69A62 !important;
+  font-family: Arial, sans-serif !important;
+  font-size: 1.15em;
+  font-weight: 700;
+  display: inline-block;
+  line-height: 1;
+}
