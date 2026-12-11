@@ -66,9 +66,9 @@ document.querySelectorAll('[data-plan]').forEach(button => {
           'Content-Type': 'application/json'
         },
         body: JSON.stringify({
-          user_id: userId,
-          days: 365
-        })
+  user_id: userId,
+  days: button.dataset.plan.includes('6') ? 180 : 365
+})
       });
 
       const data = await response.json();
