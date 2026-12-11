@@ -1,87 +1,305 @@
+
+
 <!doctype html>
+
 <html lang="ru">
+
 <head>
+
 <meta charset="UTF-8">
+
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<meta name="theme-color" content="#09090b">
+
+<meta name="theme-color" content="#0B0C0F">
+
 <title>ARCANE</title>
+
 <link rel="stylesheet" href="style.css">
+
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
+
 </head>
+
 <body>
+
 <div class="shell">
+
 <header>
-<div class="mark">A</div>
-<div class="brand">ARCANE<span>СЕТЬ</span></div>
-<small>● СИСТЕМА АКТИВНА</small>
+
+  <div class="mark">A</div>
+
+  <div class="brand">ARCANE<span>СЕТЬ</span></div>
+
+  <small>● СИСТЕМА АКТИВНА</small>
+
 </header>
+
 <main>
+
 <section id="home" class="screen active">
-<label>ЧАСТНАЯ СЕТЬ / 001</label>
-<div class="hero">
-<small>ТВОЯ СЕТЬ.<br>ТВОИ ПРАВИЛА.</small>
-<h1>ПОДКЛЮЧАЙСЯ<br><i>ИНАЧЕ.</i></h1>
-<p>Свобода подключения. Контроль над своим соединением.</p>
-<button class="light" data-go="plans">Выбрать подписку <b>↗</b></button>
-</div>
-<div class="grid">
-<article><sup>01</sup><b>Стабильное<br>соединение</b><small>Для повседневных задач</small></article>
-<article><sup>02</sup><b>Для разных<br>устройств</b><small>По условиям подписки</small></article>
-<article><sup>03</sup><b>Простая<br>настройка</b><small>Пошаговые инструкции</small></article>
-<article><sup>04</sup><b>Поддержка<br>клиентов</b><small>Помощь при подключении</small></article>
-</div>
-<footer>ARCANE / 2026<br><strong>БЕЗ КОМПРОМИССОВ. ВЫШЕ ОБЫЧНОГО.</strong></footer>
+
+  <label>ЧАСТНАЯ СЕТЬ / 001</label>
+
+  <div class="hero">
+
+    <small>ARCANE / PRIVATE NETWORK</small>
+
+    <h1>ЗА ГРАНИЦАМИ<br><i>ПРИВЫЧНОГО.</i></h1>
+
+    <p>Свобода подключения. Твой доступ — твои правила.</p>
+
+    <button class="light" data-go="plans">
+
+      Выбрать подписку <b class="arrow">↗</b>
+
+    </button>
+
+  </div>
+
+  <div class="grid">
+
+    <article>
+
+      <sup>01</sup>
+
+      <b>Стабильное<br>соединение</b>
+
+      <small>Для повседневных задач</small>
+
+    </article>
+
+    <article>
+
+      <sup>02</sup>
+
+      <b>Для разных<br>устройств</b>
+
+      <small>По условиям подписки</small>
+
+    </article>
+
+    <article>
+
+      <sup>03</sup>
+
+      <b>Простая<br>настройка</b>
+
+      <small>Пошаговые инструкции</small>
+
+    </article>
+
+    <article>
+
+      <sup>04</sup>
+
+      <b>Поддержка<br>клиентов</b>
+
+      <small>Помощь при подключении</small>
+
+    </article>
+
+  </div>
+
+  <footer>
+
+    ARCANE / 2026<br>
+
+    <strong>БЕЗ КОМПРОМИССОВ. ВЫШЕ ОБЫЧНОГО.</strong>
+
+  </footer>
+
 </section>
+
 <section id="plans" class="screen">
-<label>ПОДПИСКА / 002</label>
-<h2>Годовой<br><i>доступ.</i></h2>
-<p class="muted">Полный доступ к сети ARCANE на 12 месяцев.</p>
-<div class="plans">
-<button data-plan="12 месяцев" class="featured">
-<sup>01 / ГОДОВАЯ ПОДПИСКА</sup>
-<b>12 месяцев</b>
-<small>1 000 ₽ · Оплата за год ↗</small>
-</button>
-</div>
-<aside>После нажатия можно будет перейти к оплате подписки.</aside>
+
+  <label>ПОДПИСКА / 002</label>
+
+  <h2>Годовой<br><i>доступ.</i></h2>
+
+  <p class="muted">
+
+    Полный доступ к сети ARCANE на 12 месяцев.
+
+  </p>
+
+  <div class="plans">
+
+    <button data-plan="12 месяцев" class="featured">
+
+      <sup>01 / ГОДОВАЯ ПОДПИСКА</sup>
+
+      <b>12 месяцев</b>
+
+      <small>1 000 ₽ · Оплата за год <span class="arrow">↗</span></small>
+
+    </button>
+
+  </div>
+
+  <aside>
+
+    После нажатия можно будет перейти к оплате подписки.
+
+  </aside>
+
 </section>
+
 <section id="account" class="screen">
-<label>ЛИЧНЫЙ КАБИНЕТ / 003</label>
-<h2>Мой<br><i>аккаунт.</i></h2>
-<div class="panel">
-<sup>ИДЕНТИФИКАТОР ARCANE</sup>
-<h3 id="username">Пользователь Telegram</h3>
-<p>Статус подписки <b>Не подключена</b></p>
-<p>Действует до <b>—</b></p>
-<p>Устройство <b id="device">Telegram</b></p>
-</div>
-<button class="outline" data-go="plans">Выбрать подписку ↗</button>
+
+  <label>ЛИЧНЫЙ КАБИНЕТ / 003</label>
+
+  <h2>Мой<br><i>аккаунт.</i></h2>
+
+  <div class="panel">
+
+    <sup>ИДЕНТИФИКАТОР ARCANE</sup>
+
+    <h3 id="username">Пользователь Telegram</h3>
+
+    <p>Статус подписки <b>Не подключена</b></p>
+
+    <p>Действует до <b>—</b></p>
+
+    <p>Устройство <b id="device">Telegram</b></p>
+
+  </div>
+
+  <button class="outline" data-go="plans">
+
+    Выбрать подписку <span class="arrow">↗</span>
+
+  </button>
+
 </section>
+
 <section id="guide" class="screen">
-<label>ПОДКЛЮЧЕНИЕ / 004</label>
-<h2>Подключение<br><i>без сложностей.</i></h2>
-<div class="step"><b>01</b><div><strong>Получи доступ</strong><p>После оформления бот отправит данные для подключения.</p></div></div>
-<div class="step"><b>02</b><div><strong>Открой инструкцию</strong><p>Выбери устройство и следуй пошаговым рекомендациям.</p></div></div>
-<div class="step"><b>03</b><div><strong>Подключись</strong><p>Импортируй конфигурацию в рекомендованное приложение.</p></div></div>
-<aside>Инструкции по подключению появятся здесь.</aside>
+
+  <label>ПОДКЛЮЧЕНИЕ / 004</label>
+
+  <h2>Подключение<br><i>без сложностей.</i></h2>
+
+  <div class="step">
+
+    <b>01</b>
+
+    <div>
+
+      <strong>Получи доступ</strong>
+
+      <p>После оформления бот отправит данные для подключения.</p>
+
+    </div>
+
+  </div>
+
+  <div class="step">
+
+    <b>02</b>
+
+    <div>
+
+      <strong>Открой инструкцию</strong>
+
+      <p>Выбери устройство и следуй пошаговым рекомендациям.</p>
+
+    </div>
+
+  </div>
+
+  <div class="step">
+
+    <b>03</b>
+
+    <div>
+
+      <strong>Подключись</strong>
+
+      <p>Импортируй конфигурацию в рекомендованное приложение.</p>
+
+    </div>
+
+  </div>
+
+  <aside>
+
+    Инструкции по подключению появятся здесь.
+
+  </aside>
+
 </section>
+
 <section id="support" class="screen">
-<label>ПОДДЕРЖКА / 005</label>
-<h2>Мы на<br><i>связи.</i></h2>
-<p class="muted">Возник вопрос по оплате, подписке или подключению? Напиши в поддержку.</p>
-<button class="light" id="supportbtn">Связаться с поддержкой ↗</button>
-<aside>СЛУЖБА ПОДДЕРЖКИ ARCANE<br>Ответим и поможем разобраться.</aside>
+
+  <label>ПОДДЕРЖКА / 005</label>
+
+  <h2>Мы на<br><i>связи.</i></h2>
+
+  <p class="muted">
+
+    Возник вопрос по оплате, подписке или подключению?
+
+    Напиши в поддержку.
+
+  </p>
+
+  <button class="light" id="supportbtn">
+
+    Связаться с поддержкой <span class="arrow">↗</span>
+
+  </button>
+
+  <aside>
+
+    СЛУЖБА ПОДДЕРЖКИ ARCANE<br>
+
+    Ответим и поможем разобраться.
+
+  </aside>
+
 </section>
+
 </main>
+
 <nav>
-<button class="tab active" data-tab="home">⌂<small>Главная</small></button>
-<button class="tab" data-tab="plans">◇<small>Подписка</small></button>
-<button class="tab" data-tab="account">◉<small>Аккаунт</small></button>
-<button class="tab" data-tab="guide">↗<small>Инструкция</small></button>
-<button class="tab" data-tab="support">?<small>Поддержка</small></button>
+
+  <button class="tab active" data-tab="home">
+
+    ⌂<small>Главная</small>
+
+  </button>
+
+  <button class="tab" data-tab="plans">
+
+    ◇<small>Подписка</small>
+
+  </button>
+
+  <button class="tab" data-tab="account">
+
+    ◉<small>Аккаунт</small>
+
+  </button>
+
+  <button class="tab" data-tab="guide">
+
+    <span class="arrow">↗</span><small>Инструкция</small>
+
+  </button>
+
+  <button class="tab" data-tab="support">
+
+    ?<small>Поддержка</small>
+
+  </button>
+
 </nav>
+
 </div>
+
 <div id="toast"></div>
+
 <script src="app.js"></script>
+
 </body>
+
 </html>
