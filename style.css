@@ -420,3 +420,14 @@ button {
   display: inline-block;
   line-height: 1;
 }
+
+.nav-icon {
+  font-size: 23px;
+  line-height: 1;
+  color: inherit;
+  font-weight: 400;
+}
+
+.tab.active .nav-icon {
+  color: var(--gold-light);
+}
