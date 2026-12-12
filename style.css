@@ -565,53 +565,37 @@ button {
   line-height: 1.6;
 }
 
-/* ARCANE — GOLD FLOW BACKGROUND */
-
-body {
-  position: relative;
-  background: #0B0C0F !important;
-}
+/* ARCANE — OBSIDIAN AURORA */
 
 body::before {
   content: "";
   position: fixed;
-  inset: -50%;
+  inset: -60%;
   z-index: 0;
   pointer-events: none;
 
   background:
-    radial-gradient(ellipse at 30% 30%,
-      rgba(182,154,98,.16), transparent 35%),
-    radial-gradient(ellipse at 70% 65%,
-      rgba(208,183,127,.12), transparent 38%),
-    radial-gradient(ellipse at 50% 90%,
-      rgba(146,119,68,.10), transparent 40%);
+    radial-gradient(ellipse at 20% 25%,
+      rgba(35, 75, 130, .34), transparent 38%),
+    radial-gradient(ellipse at 75% 35%,
+      rgba(91, 55, 130, .28), transparent 40%),
+    radial-gradient(ellipse at 55% 80%,
+      rgba(35, 105, 115, .25), transparent 42%),
+    radial-gradient(ellipse at 90% 85%,
+      rgba(125, 125, 145, .16), transparent 35%);
 
-  filter: blur(35px);
-  animation: arcaneGlow 16s ease-in-out infinite alternate;
+  filter: blur(55px);
+  animation: arcaneAurora 12s ease-in-out infinite alternate;
 }
 
-.shell {
-  position: relative;
-  z-index: 1;
-}
-
-nav {
-  z-index: 5;
-}
-
-#toast {
-  z-index: 10;
-}
-
-@keyframes arcaneGlow {
+@keyframes arcaneAurora {
   0% {
-    transform: translate(-5%, -4%) scale(1);
+    transform: translate(-8%, -5%) rotate(0deg) scale(1);
   }
   50% {
-    transform: translate(5%, 3%) scale(1.12);
+    transform: translate(7%, 4%) rotate(8deg) scale(1.12);
   }
   100% {
-    transform: translate(-2%, 6%) scale(1.05);
+    transform: translate(-3%, 9%) rotate(-7deg) scale(1.08);
   }
 }
