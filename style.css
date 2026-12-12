@@ -655,3 +655,191 @@ footer {
     scroll-behavior: auto !important;
   }
 }
+
+
+/* ARCANE — DARK PREMIUM */
+
+:root {
+  --bg: #101116;
+  --surface: #191B23;
+  --surface-soft: #242631;
+  --text: #E8E8ED;
+  --muted: #9294A1;
+  --silver: #777B8B;
+  --iris: #8882B5;
+  --line: rgba(220, 220, 240, .09);
+  --shadow: 0 18px 50px rgba(0, 0, 0, .28);
+  --radius: 22px;
+}
+
+html,
+body {
+  background: #101116 !important;
+  color: var(--text);
+}
+
+body {
+  background:
+    radial-gradient(ellipse at 50% 10%, rgba(105, 100, 145, .10), transparent 55%),
+    #101116 !important;
+}
+
+.app-shell {
+  background: transparent;
+}
+
+.brand {
+  color: #E8E8ED;
+}
+
+.brand-symbol {
+  background: linear-gradient(145deg, #77798C, #353744);
+  box-shadow: 0 4px 18px rgba(0,0,0,.4);
+}
+
+.topbar,
+.features,
+footer {
+  border-color: var(--line);
+}
+
+.hero h1,
+.page-heading h1,
+.features h2,
+.plan-card h2,
+.info-card h2,
+.support-card h2,
+.connection-card h3 {
+  color: var(--text);
+}
+
+.hero h1 span,
+.page-heading h1 span,
+.features h2 span {
+  color: #9690C0;
+}
+
+.hero-description,
+.page-heading p,
+.feature-card p,
+.step-card p,
+.support-card p {
+  color: #9294A1;
+}
+
+.orb-one {
+  background:
+    radial-gradient(circle at 30% 25%, #77798E 0%, #414455 35%, #242632 70%, #15161D 100%);
+  box-shadow:
+    inset -15px -15px 35px rgba(0,0,0,.5),
+    inset 10px 10px 25px rgba(255,255,255,.08),
+    0 20px 55px rgba(0,0,0,.4);
+}
+
+.orb-two {
+  border-color: rgba(151, 145, 195, .25);
+  box-shadow: 0 0 25px rgba(145, 135, 195, .08);
+}
+
+.orb-core {
+  color: rgba(240,240,255,.75);
+  text-shadow: 0 3px 20px rgba(0,0,0,.5);
+}
+
+.primary-button {
+  background: linear-gradient(110deg, #77718F, #454655);
+  color: #F5F4FA;
+  box-shadow: 0 12px 30px rgba(0,0,0,.3);
+}
+
+.feature-card,
+.plan-card,
+.info-card,
+.step-card,
+.support-card {
+  background: linear-gradient(145deg, #20222C, #181A22);
+  border: 1px solid rgba(220,220,240,.09);
+  box-shadow: var(--shadow);
+}
+
+.feature-number,
+.feature-arrow,
+.step-card > span {
+  color: #9690C0;
+}
+
+.feature-card h3,
+.step-card h3 {
+  color: #E5E5EC;
+}
+
+.featured-plan {
+  background: linear-gradient(145deg, #292735, #1B1C26);
+  border-color: rgba(151,145,195,.25);
+}
+
+.recommended {
+  color: #B5AFDC;
+  background: rgba(145,135,195,.15);
+}
+
+.plan-top,
+.plan-price,
+.plan-price small,
+.info-label,
+.telegram-id,
+.info-row,
+.info-row b,
+.connection-card h3 {
+  color: var(--text);
+}
+
+.info-row span {
+  color: var(--muted);
+}
+
+.secondary-button {
+  background: #292B36;
+  color: #E8E8ED;
+  border-color: var(--line);
+}
+
+.support-symbol {
+  background: linear-gradient(145deg, #77718F, #414353);
+}
+
+.bottom-nav {
+  background: rgba(25,27,35,.92);
+  border: 1px solid rgba(220,220,240,.10);
+  box-shadow: 0 10px 35px rgba(0,0,0,.45);
+}
+
+.nav-item {
+  color: #777987;
+}
+
+.nav-item.active {
+  color: #B4AEDB;
+}
+
+.nav-item.active span {
+  text-shadow: 0 2px 12px rgba(145,135,195,.25);
+}
+
+.toast {
+  background: #292B36;
+  color: #F5F5FA;
+}
+
+footer {
+  color: #777987;
+}
+
+.system-status {
+  color: #9294A1;
+}
+
+.status-dot {
+  background: #8CBAA1;
+  box-shadow: 0 0 8px rgba(140,186,161,.3);
+}
