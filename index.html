@@ -4,249 +4,124 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-  <meta name="theme-color" content="#F3F1EC">
-  <title>ARCANE — Beyond Limits</title>
-
+  <meta name="theme-color" content="#08090C">
+  <title>ARCANE</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
-
-  <script src="https://telegram.org/js/telegram-web-app.js"></script>
 </head>
-
 <body>
-  <div class="app-shell">
+<div class="app-shell">
 
-    <header class="topbar">
-      <a class="brand" href="#" data-tab="home">
-        <span class="brand-symbol">A</span>
-        <span>ARCANE</span>
-      </a>
-      <span class="system-status">
-        <span class="status-dot"></span>
-        SYSTEM ONLINE
-      </span>
-    </header>
+  <header class="topbar">
+    <a class="brand" data-tab="home">
+      <span class="brand-symbol">A</span>
+      <span>ARCANE</span>
+    </a>
+    <span class="system-status">● СИСТЕМА АКТИВНА</span>
+  </header>
 
-    <main>
-
-      <!-- ГЛАВНАЯ -->
-      <section class="screen active" id="home">
-        <div class="hero">
-          <div class="eyebrow">YOUR PRIVATE DIGITAL SPACE</div>
-
-          <div class="hero-object">
-            <div class="orb orb-one"></div>
-            <div class="orb orb-two"></div>
-            <div class="orb-core">A</div>
-          </div>
-
-          <h1>YOUR WORLD.<br><span>WITHOUT LIMITS.</span></h1>
-
-          <p class="hero-description">
-            Новый уровень свободы подключения.
-            Твой цифровой мир — без границ.
-          </p>
-
-          <button class="primary-button" data-tab="plans">
-            Выбрать подписку <span>↗</span>
-          </button>
-
-          <div class="hero-note">
-            <span>01</span>
-            <span>SECURE YOUR CONNECTION</span>
-            <span>ARCANE®</span>
-          </div>
+  <main>
+    <section class="screen active" id="home">
+      <div class="hero">
+        <div class="eyebrow">ВАША СЕТЬ. ВАШИ ПРАВИЛА.</div>
+        <div class="hero-object">
+          <div class="orb"></div>
+          <div class="orb-ring"></div>
+          <div class="orb-core">A</div>
         </div>
+        <h1>Свобода<br><span>без границ.</span></h1>
+        <p class="hero-description">Ваше личное пространство в сети. Без лишнего.</p>
+        <button class="primary-button" data-tab="connection">
+          <span>Перейти к подключению</span><b>→</b>
+        </button>
+      </div>
+      <div class="feature-list">
+        <article class="feature-card"><span>01</span><div><h3>Стабильное соединение</h3><p>Комфортный доступ к сети каждый день.</p></div></article>
+        <article class="feature-card"><span>02</span><div><h3>До 5 устройств</h3><p>Используйте подписку на своих устройствах.</p></div></article>
+        <article class="feature-card"><span>03</span><div><h3>Поддержка</h3><p>Помощь, когда она действительно нужна.</p></div></article>
+      </div>
+    </section>
 
-        <div class="features">
-          <div class="section-label">THE EXPERIENCE / 001</div>
-          <h2>Больше свободы.<br><span>Меньше ограничений.</span></h2>
+    <section class="screen" id="connection">
+      <div class="page-heading">
+        <div class="eyebrow">ВАШ ДОСТУП</div>
+        <h1>Подключение</h1>
+        <p>Управляйте своей подпиской и подключением.</p>
+      </div>
+      <div class="info-card connection-card">
+        <div class="info-label">СОСТОЯНИЕ ПОДПИСКИ</div>
+        <h2 id="subscription-status">Проверяем подписку</h2>
+        <div class="info-row"><span>Действует до</span><b id="subscription-expiry">—</b></div>
+        <div class="info-row"><span>Устройство</span><b id="device">—</b></div>
+        <div class="info-row"><span>Ключ доступа</span><b id="key-status">—</b></div>
+        <button class="secondary-button" id="copy-key" disabled>Скопировать ссылку доступа</button>
+      </div>
+      <button class="primary-button" data-tab="plans"><span>Выбрать подписку</span><b>→</b></button>
+    </section>
 
-          <div class="feature-list">
-            <article class="feature-card">
-              <span class="feature-number">01</span>
-              <div>
-                <h3>Стабильное соединение</h3>
-                <p>Для повседневных задач и общения.</p>
-              </div>
-              <span class="feature-arrow">↗</span>
-            </article>
+    <section class="screen" id="plans">
+      <div class="page-heading">
+        <div class="eyebrow">ПОДПИСКА</div>
+        <h1>Выберите<br>свой срок.</h1>
+        <p>Один платёж — доступ на весь период.</p>
+      </div>
+      <article class="plan-card">
+        <div class="plan-top">НА 6 МЕСЯЦЕВ</div>
+        <h2>Полгода</h2>
+        <div class="plan-price">649 ₽</div>
+        <button class="primary-button plan-button" data-plan="6"><span>Выбрать тариф</span><b>→</b></button>
+      </article>
+      <article class="plan-card featured-plan">
+        <div class="plan-top">НА 12 МЕСЯЦЕВ · ВЫГОДНЕЕ</div>
+        <h2>Целый год</h2>
+        <div class="plan-price">1 000 ₽</div>
+        <button class="primary-button plan-button" data-plan="12"><span>Выбрать тариф</span><b>→</b></button>
+      </article>
+    </section>
 
-            <article class="feature-card">
-              <span class="feature-number">02</span>
-              <div>
-                <h3>Твои устройства</h3>
-                <p>Подключение в рамках условий подписки.</p>
-              </div>
-              <span class="feature-arrow">↗</span>
-            </article>
+    <section class="screen" id="profile">
+      <div class="page-heading">
+        <div class="eyebrow">ЛИЧНЫЙ КАБИНЕТ</div>
+        <h1>Профиль</h1>
+        <p>Информация о вашей учётной записи.</p>
+      </div>
+      <div class="info-card">
+        <div class="info-label">ПОЛЬЗОВАТЕЛЬ</div>
+        <h2 id="username">Пользователь Telegram</h2>
+        <div class="telegram-id" id="telegram-id">ID: —</div>
+        <div class="info-row"><span>Подписка</span><b id="subscription-status">—</b></div>
+        <div class="info-row"><span>Окончание</span><b id="subscription-expiry">—</b></div>
+      </div>
+    </section>
 
-            <article class="feature-card">
-              <span class="feature-number">03</span>
-              <div>
-                <h3>Простая настройка</h3>
-                <p>Пошаговое подключение без сложностей.</p>
-              </div>
-              <span class="feature-arrow">↗</span>
-            </article>
-          </div>
-        </div>
-      </section>
+    <section class="screen" id="support">
+      <div class="page-heading">
+        <div class="eyebrow">МЫ НА СВЯЗИ</div>
+        <h1>Помощь</h1>
+        <p>Возник вопрос? Напишите в службу поддержки.</p>
+      </div>
+      <div class="support-card">
+        <div class="support-symbol">A</div>
+        <h2>Поддержка ARCANE</h2>
+        <p>Поможем разобраться с подключением и подпиской.</p>
+        <a class="primary-button support-link" href="https://t.me/ArcaneConnectBot">
+          <span>Написать нам</span><b>→</b>
+        </a>
+      </div>
+    </section>
+  </main>
 
-      <!-- ПОДПИСКА -->
-      <section class="screen" id="plans">
-        <div class="page-heading">
-          <div class="section-label">MEMBERSHIP / 002</div>
-          <h1>Выбери свой<br><span>уровень свободы.</span></h1>
-          <p>Одна подписка. Доступ к сети ARCANE.</p>
-        </div>
+  <nav class="bottom-nav">
+    <button class="nav-item active" data-tab="home"><span>⌂</span><small>Главная</small></button>
+    <button class="nav-item" data-tab="connection"><span>◉</span><small>Связь</small></button>
+    <button class="nav-item" data-tab="plans"><span>◇</span><small>Тарифы</small></button>
+    <button class="nav-item" data-tab="profile"><span>○</span><small>Профиль</small></button>
+    <button class="nav-item" data-tab="support"><span>?</span><small>Помощь</small></button>
+  </nav>
 
-        <div class="plan-card">
-          <div class="plan-top">
-            <span>01 / STANDARD</span>
-            <span>6 MONTHS</span>
-          </div>
-          <h2>6 месяцев</h2>
-          <div class="plan-price">649 ₽ <small>/ за полгода</small></div>
-          <button class="primary-button plan-button" data-plan="6">
-            Выбрать тариф <span>↗</span>
-          </button>
-        </div>
-
-        <div class="plan-card featured-plan">
-          <div class="plan-top">
-            <span>02 / PREMIUM</span>
-            <span>12 MONTHS</span>
-          </div>
-          <div class="recommended">РЕКОМЕНДУЕМ</div>
-          <h2>12 месяцев</h2>
-          <div class="plan-price">1 000 ₽ <small>/ за год</small></div>
-          <button class="primary-button plan-button" data-plan="12">
-            Выбрать тариф <span>↗</span>
-          </button>
-        </div>
-
-        <p class="page-footnote">Без скрытых условий. Оплата за выбранный период.</p>
-      </section>
-
-      <!-- АККАУНТ -->
-      <section class="screen" id="account">
-        <div class="page-heading">
-          <div class="section-label">PERSONAL SPACE / 003</div>
-          <h1>Твой <span>аккаунт.</span></h1>
-          <p>Вся информация о твоём доступе в одном месте.</p>
-        </div>
-
-        <div class="info-card">
-          <div class="info-label">ПОЛЬЗОВАТЕЛЬ</div>
-          <h2 id="username">Пользователь Telegram</h2>
-          <div class="telegram-id">ID: <span id="telegram-id">Загрузка...</span></div>
-
-          <div class="info-row">
-            <span>Статус подписки</span>
-            <b id="subscription-status">Проверяем...</b>
-          </div>
-          <div class="info-row">
-            <span>Действует до</span>
-            <b id="subscription-expiry">—</b>
-          </div>
-          <div class="info-row">
-            <span>Устройство</span>
-            <b id="device">Telegram</b>
-          </div>
-        </div>
-
-        <div class="info-card connection-card">
-          <div class="info-label">YOUR CONNECTION</div>
-          <h3 id="key-status">Проверяем доступ...</h3>
-          <button id="copy-key" class="secondary-button" disabled>
-            Скопировать ссылку ↗
-          </button>
-        </div>
-      </section>
-
-      <!-- ИНСТРУКЦИЯ -->
-      <section class="screen" id="guide">
-        <div class="page-heading">
-          <div class="section-label">GETTING STARTED / 004</div>
-          <h1>Подключение<br><span>без сложностей.</span></h1>
-          <p>Всего несколько шагов отделяют тебя от подключения.</p>
-        </div>
-
-        <div class="steps-list">
-          <article class="step-card">
-            <span>01</span>
-            <div>
-              <h3>Получи доступ</h3>
-              <p>Оформи подписку и получи данные для подключения.</p>
-            </div>
-          </article>
-          <article class="step-card">
-            <span>02</span>
-            <div>
-              <h3>Открой инструкцию</h3>
-              <p>Выбери своё устройство и следуй рекомендациям.</p>
-            </div>
-          </article>
-          <article class="step-card">
-            <span>03</span>
-            <div>
-              <h3>Подключись</h3>
-              <p>Импортируй конфигурацию в рекомендованное приложение.</p>
-            </div>
-          </article>
-        </div>
-      </section>
-
-      <!-- ПОДДЕРЖКА -->
-      <section class="screen" id="support">
-        <div class="page-heading">
-          <div class="section-label">SUPPORT / 005</div>
-          <h1>Мы на <span>связи.</span></h1>
-          <p>Поможем разобраться с оплатой, подпиской и подключением.</p>
-        </div>
-
-        <div class="support-card">
-          <div class="support-symbol">↗</div>
-          <h2>Нужна помощь?</h2>
-          <p>Наша поддержка поможет решить возникший вопрос.</p>
-          <a class="primary-button support-link" href="https://t.me/ArcaneConnectBot">
-            Связаться с поддержкой
-          </a>
-        </div>
-      </section>
-
-    </main>
-
-    <footer>
-      <span>ARCANE®</span>
-      <span>DESIGNED BEYOND LIMITS</span>
-    </footer>
-
-    <nav class="bottom-nav">
-      <button class="nav-item active" data-tab="home">
-        <span>⌂</span><small>Главная</small>
-      </button>
-      <button class="nav-item" data-tab="plans">
-        <span>◫</span><small>Подписка</small>
-      </button>
-      <button class="nav-item" data-tab="account">
-        <span>◎</span><small>Аккаунт</small>
-      </button>
-      <button class="nav-item" data-tab="guide">
-        <span>↗</span><small>Инструкция</small>
-      </button>
-      <button class="nav-item" data-tab="support">
-        <span>⌕</span><small>Поддержка</small>
-      </button>
-    </nav>
-
-  </div>
-
-  <div id="toast" class="toast"></div>
-  <script src="app.js"></script>
+  <div class="toast" id="toast"></div>
+</div>
+<script src="app.js"></script>
 </body>
 </html>
