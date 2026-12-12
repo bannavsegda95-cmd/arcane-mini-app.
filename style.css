@@ -681,3 +681,34 @@ nav {
     border-color: var(--gold);
   }
 }
+
+
+
+.feature-card {
+  min-height: 175px;
+  padding: 18px 12px;
+  align-items: center;
+  text-align: center;
+  gap: 12px;
+}
+
+.feature-icon {
+  width: 52px;
+  height: 52px;
+  margin: 0 auto;
+}
+
+.feature-content {
+  align-items: center;
+  gap: 7px;
+}
+
+.feature-content b {
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.feature-content small {
+  font-size: 10px;
+  line-height: 1.4;
+}
