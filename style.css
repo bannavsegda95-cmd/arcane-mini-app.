@@ -595,91 +595,67 @@ nav {
 }
 
 
-/* ARCANE — MINIMAL PREMIUM CARDS */
+
+/* ARCANE — компактные карточки в две колонки */
 
 .feature-grid {
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 12px;
   border: none;
   background: transparent;
 }
 
 .feature-card {
+  min-width: 0;
+  min-height: 210px;
+  padding: 18px 14px;
   display: flex;
-  align-items: center;
-  gap: 17px;
-
-  min-height: 112px;
-  padding: 20px;
-
-  border: 1px solid rgba(208, 183, 127, .18);
-  border-radius: 10px;
-
-  background:
-    linear-gradient(120deg, rgba(255,255,255,.045), transparent 65%),
-    rgba(21, 23, 28, .72);
-
-  box-shadow: 0 8px 25px rgba(0,0,0,.16);
-
-  transition:
-    transform .25s ease,
-    border-color .25s ease,
-    background .25s ease;
-}
-
-.feature-card:active {
-  transform: scale(1.025);
-  border-color: rgba(208, 183, 127, .65);
-  background-color: #1b1d22;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+  background: linear-gradient(145deg, #1B1D22, #111317);
+  border: 1px solid rgba(182,154,98,.24);
+  border-radius: 14px;
+  transition: transform .25s ease, border-color .25s ease;
 }
 
 .feature-icon {
-  width: 52px;
-  height: 52px;
-  flex: 0 0 52px;
-
+  width: 44px;
+  height: 44px;
   display: grid;
   place-items: center;
-
-  border: 1px solid rgba(208,183,127,.25);
-  border-radius: 8px;
-
-  background: rgba(255,255,255,.035);
+  border: 1px solid rgba(208,183,127,.3);
+  border-radius: 10px;
+  background: rgba(208,183,127,.06);
 }
 
 .feature-icon svg {
-  width: 26px;
-  height: 26px;
+  width: 23px;
+  height: 23px;
   stroke: var(--gold-light);
-  stroke-width: 1.5;
+  stroke-width: 1.6;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
 
 .feature-divider {
-  width: 1px;
-  height: 48px;
-  flex: 0 0 1px;
-  background: linear-gradient(
-    to bottom,
-    transparent,
-    var(--gold),
-    transparent
-  );
+  width: 24px;
+  height: 1px;
+  background: var(--gold-dark);
+  opacity: .7;
 }
 
 .feature-content {
   display: flex;
   flex-direction: column;
-  gap: 6px;
-  min-width: 0;
+  gap: 9px;
 }
 
 .feature-content sup {
-  color: var(--gold);
   font: 9px 'DM Mono';
   letter-spacing: 1.2px;
+  color: var(--gold);
 }
 
 .feature-content b {
@@ -694,10 +670,14 @@ nav {
   color: var(--muted);
 }
 
+.feature-card:active {
+  transform: scale(1.025);
+  border-color: var(--gold);
+}
+
 @media (hover: hover) {
   .feature-card:hover {
     transform: scale(1.025);
-    border-color: rgba(208,183,127,.65);
-    background-color: #1b1d22;
+    border-color: var(--gold);
   }
 }
