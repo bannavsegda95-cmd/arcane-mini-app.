@@ -1,256 +1,172 @@
 
 const tg = window.Telegram?.WebApp;
 
-// TELEGRAM
-
 if (tg) {
   tg.ready();
   tg.expand();
-
-  try {
-    tg.setHeaderColor('#F3F1EC');
-    tg.setBackgroundColor('#F3F1EC');
-  } catch (e) {}
+  tg.setHeaderColor("#08090C");
+  tg.setBackgroundColor("#08090C");
 }
 
-// ПЕРЕКЛЮЧЕНИЕ ЭКРАНОВ
-
-const screens = [...document.querySelectorAll('.screen')];
-const tabs = [...document.querySelectorAll('.nav-item')];
+const screens = document.querySelectorAll(".screen");
+const tabs = document.querySelectorAll(".nav-item");
+let subscriptionUrl = "";
 
 function show(id) {
-  const target = document.getElementById(id);
-
-  if (!target || !target.classList.contains('screen')) return;
-
   screens.forEach(screen => {
-    screen.classList.toggle('active', screen.id === id);
+    screen.classList.toggle("active", screen.id === id);
   });
 
   tabs.forEach(tab => {
-    tab.classList.toggle('active', tab.dataset.tab === id);
+    tab.classList.toggle("active", tab.dataset.tab === id);
   });
 
-  window.scrollTo({ top: 0, behavior: 'smooth' });
+  window.scrollTo({ top: 0, behavior: "smooth" });
 
-  if (id === 'account') {
+  if (id === "connection" || id === "profile") {
     loadAccount();
   }
 }
 
-document.querySelectorAll('[data-tab]').forEach(element => {
-  element.addEventListener('click', event => {
-    event.preventDefault();
-    show(element.dataset.tab);
+document.querySelectorAll("[data-tab]").forEach(button => {
+  button.addEventListener("click", () => {
+    show(button.dataset.tab);
   });
 });
 
-// ДАННЫЕ TELEGRAM
-
-const u = tg?.initDataUnsafe?.user;
-
-const username = document.getElementById('username');
-const telegramId = document.getElementById('telegram-id');
-const device = document.getElementById('device');
-
-if (u) {
-  const name = [u.first_name, u.last_name]
-    .filter(Boolean)
-    .join(' ');
-
-  username.textContent =
-    name || u.username || 'Пользователь Telegram';
-
-  telegramId.textContent = u.id;
-} else {
-  username.textContent = 'Пользователь Telegram';
-  telegramId.textContent = 'Откройте через Telegram';
-}
-
-device.textContent =
-  /iPhone|iPad/i.test(navigator.userAgent) ? 'iOS' :
-  /Android/i.test(navigator.userAgent) ? 'Android' :
-  'Web';
-
-// УВЕДОМЛЕНИЯ
-
-let toastTimer;
-
 function toast(message) {
-  const element = document.getElementById('toast');
-
+  const element = document.getElementById("toast");
   if (!element) return;
 
   element.textContent = message;
-  element.classList.add('show');
+  element.classList.add("show");
 
-  clearTimeout(toastTimer);
-
-  toastTimer = setTimeout(() => {
-    element.classList.remove('show');
-  }, 3000);
+  setTimeout(() => {
+    element.classList.remove("show");
+  }, 2500);
 }
 
-// ЛИЧНЫЙ КАБИНЕТ
+const user = tg?.initDataUnsafe?.user;
 
-let subscriptionUrl = '';
+if (user) {
+  const username = document.getElementById("username");
+  const telegramId = document.getElementById("telegram-id");
 
-function formatDate(value) {
-  if (!value) return '—';
+  if (username) {
+    username.textContent =
+      [user.first_name, user.last_name].filter(Boolean).join(" ") ||
+      user.username ||
+      "Пользователь Telegram";
+  }
 
-  const date = new Date(value);
+  if (telegramId) {
+    telegramId.textContent = "ID: " + user.id;
+  }
+}
 
-  if (Number.isNaN(date.getTime())) return '—';
+const deviceElement = document.getElementById("device");
 
-  return date.toLocaleDateString('ru-RU', {
-    day: 'numeric',
-    month: 'long',
-    year: 'numeric'
-  });
+if (deviceElement) {
+  const ua = navigator.userAgent;
+
+  deviceElement.textContent =
+    /iPhone|iPad|iPod/i.test(ua) ? "Apple" :
+    /Android/i.test(ua) ? "Android" :
+    "Другое устройство";
 }
 
 async function loadAccount() {
-  const status = document.getElementById('subscription-status');
-  const expiry = document.getElementById('subscription-expiry');
-  const keyStatus = document.getElementById('key-status');
-  const copyButton = document.getElementById('copy-key');
-
-  if (!u?.id) {
-    status.textContent = 'Откройте через Telegram';
-    expiry.textContent = '—';
-    keyStatus.textContent = 'Нет данных пользователя';
-    copyButton.disabled = true;
+  if (!user?.id) {
+    toast("Откройте приложение через Telegram");
     return;
   }
 
-  status.textContent = 'Загрузка...';
-  expiry.textContent = '—';
-  keyStatus.textContent = 'Проверяем доступ...';
-  copyButton.disabled = true;
-  subscriptionUrl = '';
-
   try {
     const response = await fetch(
-      `/api/account?user_id=${encodeURIComponent(u.id)}`,
-      {
-        method: 'GET',
-        headers: {
-          'Accept': 'application/json'
-        }
-      }
+      `/api/account?user_id=${encodeURIComponent(user.id)}`
     );
 
     const data = await response.json();
 
-    if (response.status === 404) {
-      status.textContent = 'Не зарегистрирована';
-      keyStatus.textContent = 'Ключ пока не создан';
-      return;
-    }
-
-    if (response.status === 409) {
-      status.textContent = 'Ожидает активации';
-      keyStatus.textContent = 'Подключение пока недоступно';
-      return;
-    }
-
     if (!response.ok) {
-      throw new Error(data.error || 'Ошибка загрузки');
+      throw new Error(
+        response.status === 404
+          ? "Аккаунт пока не найден"
+          : "Не удалось загрузить данные"
+      );
     }
 
-    const expDate = data.exp ? new Date(data.exp) : null;
+    const status = data.has_key && !data.blocked
+      ? "Подписка активна"
+      : "Нет активной подписки";
 
-    const active = expDate &&
-      !Number.isNaN(expDate.getTime()) &&
-      expDate.getTime() > Date.now();
+    document.querySelectorAll("#subscription-status").forEach(el => {
+      el.textContent = status;
+    });
 
-    expiry.textContent = formatDate(data.exp);
+    const expiry = data.exp
+      ? new Date(data.exp * 1000).toLocaleDateString("ru-RU")
+      : "—";
 
-    if (data.blocked) {
-      status.textContent = 'Заблокирована';
-    } else if (active) {
-      status.textContent = 'Активна';
-    } else {
-      status.textContent = 'Истекла';
+    document.querySelectorAll("#subscription-expiry").forEach(el => {
+      el.textContent = expiry;
+    });
+
+    const keyStatus = document.getElementById("key-status");
+    if (keyStatus) {
+      keyStatus.textContent = data.has_key ? "Выдан" : "Не выдан";
     }
 
-    subscriptionUrl = data.subscription_url || '';
+    subscriptionUrl = data.subscription_url || "";
 
-    if (data.has_key && subscriptionUrl) {
-      keyStatus.textContent = 'Ключ готов к использованию';
-      copyButton.disabled = false;
-    } else {
-      keyStatus.textContent = 'Ключ пока недоступен';
-      copyButton.disabled = true;
+    const copyButton = document.getElementById("copy-key");
+    if (copyButton) {
+      copyButton.disabled = !subscriptionUrl;
     }
 
   } catch (error) {
-    status.textContent = 'Не удалось загрузить';
-    keyStatus.textContent = error.message || 'Ошибка соединения';
-
-    toast('Не удалось загрузить личный кабинет');
+    console.error(error);
+    toast(error.message || "Ошибка загрузки");
   }
 }
 
-// КОПИРОВАНИЕ ССЫЛКИ
-
-document.getElementById('copy-key').addEventListener('click', async () => {
-  if (!subscriptionUrl) {
-    toast('Ссылка пока недоступна');
-    return;
-  }
+document.getElementById("copy-key")?.addEventListener("click", async () => {
+  if (!subscriptionUrl) return;
 
   try {
     await navigator.clipboard.writeText(subscriptionUrl);
-    toast('Ссылка скопирована');
-  } catch (error) {
-    const field = document.createElement('textarea');
-
-    field.value = subscriptionUrl;
-    document.body.appendChild(field);
-    field.select();
-
-    const copied = document.execCommand('copy');
-    field.remove();
-
-    toast(copied ? 'Ссылка скопирована' : 'Не удалось скопировать');
+    toast("Ссылка скопирована");
+  } catch {
+    toast("Не удалось скопировать ссылку");
   }
 });
 
-// ОПЛАТА
-
-document.querySelectorAll('[data-plan]').forEach(button => {
-  button.addEventListener('click', async () => {
-    if (!u?.id) {
-      toast('Откройте приложение через Telegram');
+document.querySelectorAll("[data-plan]").forEach(button => {
+  button.addEventListener("click", async () => {
+    if (!user?.id) {
+      toast("Откройте приложение через Telegram");
       return;
     }
 
-    const days = button.dataset.plan === '6' ? 180 : 365;
+    const days = button.dataset.plan === "6" ? 180 : 365;
 
     button.disabled = true;
-    toast('Создаём ссылку на оплату...');
+    button.style.opacity = ".6";
 
     try {
-      const response = await fetch('/api/create-payment', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json'
-        },
+      const response = await fetch("/api/create-payment", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          user_id: u.id,
+          user_id: user.id,
           days
         })
       });
 
       const data = await response.json();
 
-      if (!response.ok) {
-        throw new Error(data.error || 'Ошибка создания платежа');
-      }
-
-      if (!data.payment_url) {
-        throw new Error('Ссылка на оплату не получена');
+      if (!response.ok || !data.payment_url) {
+        throw new Error(data.error || "Не удалось создать платёж");
       }
 
       if (tg) {
@@ -260,15 +176,12 @@ document.querySelectorAll('[data-plan]').forEach(button => {
       }
 
     } catch (error) {
-      toast(error.message || 'Не удалось создать оплату');
+      toast(error.message || "Ошибка оплаты");
     } finally {
       button.disabled = false;
+      button.style.opacity = "1";
     }
   });
 });
 
-// ПЕРВИЧНАЯ ЗАГРУЗКА
-
-if (document.getElementById('account')?.classList.contains('active')) {
-  loadAccount();
-}
+loadAccount();
