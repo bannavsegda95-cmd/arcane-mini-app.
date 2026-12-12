@@ -567,44 +567,41 @@ button {
 
 
 
-/* ARCANE — DIGITAL RAIN */
+
+/* ARCANE — LIQUID METAL */
+
+body {
+  position: relative;
+  background: #08090C !important;
+  overflow-x: hidden;
+}
 
 body::before {
   content: "";
   position: fixed;
-  inset: 0;
+  inset: -35%;
   z-index: 0;
   pointer-events: none;
 
-  background-image:
-    linear-gradient(
-      180deg,
-      transparent 0%,
-      rgba(160, 190, 220, .02) 25%,
-      rgba(190, 210, 235, .24) 48%,
-      rgba(100, 145, 190, .08) 55%,
-      transparent 75%
-    ),
-    linear-gradient(
-      180deg,
-      transparent 10%,
-      rgba(180, 200, 225, .16) 35%,
-      transparent 65%
-    ),
-    linear-gradient(
-      180deg,
-      transparent 20%,
-      rgba(90, 135, 185, .2) 45%,
-      transparent 70%
+  background:
+    radial-gradient(ellipse at 30% 35%,
+      rgba(190,205,220,.28), transparent 22%),
+    radial-gradient(ellipse at 65% 45%,
+      rgba(90,110,135,.25), transparent 28%),
+    radial-gradient(ellipse at 50% 70%,
+      rgba(210,220,230,.18), transparent 25%),
+    conic-gradient(
+      from 40deg at 50% 50%,
+      transparent,
+      rgba(150,165,185,.18),
+      transparent,
+      rgba(210,220,230,.22),
+      transparent
     );
 
-  background-size: 3px 190px, 2px 130px, 4px 240px;
-  background-repeat: repeat;
-  background-position: 10% 0, 48% -100px, 85% -200px;
-
-  opacity: .8;
-  filter: blur(1px);
-  animation: digitalRain 7s linear infinite;
+  filter: blur(38px) contrast(125%);
+  opacity: .9;
+  animation: liquidMetal 14s ease-in-out infinite alternate;
 }
 
 .shell {
@@ -620,12 +617,15 @@ nav {
   z-index: 10;
 }
 
-@keyframes digitalRain {
-  from {
-    background-position: 10% -190px, 48% -230px, 85% -440px;
+@keyframes liquidMetal {
+  0% {
+    transform: translate(-8%, -5%) rotate(-12deg) scale(1);
   }
-  to {
-    background-position: 10% 190px, 48% 130px, 85% 240px;
+  50% {
+    transform: translate(5%, 7%) rotate(8deg) scale(1.15);
+  }
+  100% {
+    transform: translate(-3%, 2%) rotate(18deg) scale(1.08);
   }
 }
 
