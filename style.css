@@ -534,3 +534,33 @@ button {
   margin-top: 22px;
 }
 
+#home .grid {
+  background: linear-gradient(
+    145deg,
+    rgba(182, 154, 98, .035),
+    rgba(21, 23, 28, .5)
+  );
+}
+
+#home article {
+  min-height: 155px;
+  padding: 22px 18px;
+  gap: 15px;
+  transition: background .25s ease;
+}
+
+#home article sup {
+  font-size: 11px;
+  letter-spacing: 2px;
+}
+
+#home article b {
+  font-size: 15px;
+  line-height: 1.55;
+  font-weight: 700;
+}
+
+#home article small {
+  font-size: 11px;
+  line-height: 1.6;
+}
