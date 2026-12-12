@@ -568,7 +568,8 @@ button {
 
 
 
-/* ARCANE — LIQUID METAL */
+
+/* ARCANE — LIQUID LIGHT */
 
 body {
   position: relative;
@@ -579,29 +580,35 @@ body {
 body::before {
   content: "";
   position: fixed;
-  inset: -35%;
+  inset: -30%;
   z-index: 0;
   pointer-events: none;
 
   background:
-    radial-gradient(ellipse at 30% 35%,
-      rgba(190,205,220,.28), transparent 22%),
-    radial-gradient(ellipse at 65% 45%,
-      rgba(90,110,135,.25), transparent 28%),
-    radial-gradient(ellipse at 50% 70%,
-      rgba(210,220,230,.18), transparent 25%),
-    conic-gradient(
-      from 40deg at 50% 50%,
-      transparent,
-      rgba(150,165,185,.18),
-      transparent,
-      rgba(210,220,230,.22),
-      transparent
+    radial-gradient(
+      ellipse at 25% 35%,
+      rgba(150, 190, 220, .25),
+      transparent 24%
+    ),
+    radial-gradient(
+      ellipse at 70% 55%,
+      rgba(190, 205, 225, .20),
+      transparent 27%
+    ),
+    radial-gradient(
+      ellipse at 45% 80%,
+      rgba(75, 120, 165, .20),
+      transparent 30%
+    ),
+    radial-gradient(
+      ellipse at 80% 15%,
+      rgba(180, 195, 215, .15),
+      transparent 22%
     );
 
-  filter: blur(38px) contrast(125%);
+  filter: blur(28px);
   opacity: .9;
-  animation: liquidMetal 14s ease-in-out infinite alternate;
+  animation: liquidLight 9s ease-in-out infinite alternate;
 }
 
 .shell {
@@ -617,16 +624,14 @@ nav {
   z-index: 10;
 }
 
-@keyframes liquidMetal {
+@keyframes liquidLight {
   0% {
-    transform: translate(-8%, -5%) rotate(-12deg) scale(1);
+    transform: translate(-5%, -4%) scale(1);
   }
   50% {
-    transform: translate(5%, 7%) rotate(8deg) scale(1.15);
+    transform: translate(6%, 3%) scale(1.12);
   }
   100% {
-    transform: translate(-3%, 2%) rotate(18deg) scale(1.08);
+    transform: translate(-3%, 6%) scale(1.05);
   }
 }
-
-
