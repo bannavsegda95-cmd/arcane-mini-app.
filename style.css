@@ -593,3 +593,111 @@ nav {
 #toast {
   z-index: 10;
 }
+
+
+/* ARCANE — MINIMAL PREMIUM CARDS */
+
+.feature-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+  border: none;
+  background: transparent;
+}
+
+.feature-card {
+  display: flex;
+  align-items: center;
+  gap: 17px;
+
+  min-height: 112px;
+  padding: 20px;
+
+  border: 1px solid rgba(208, 183, 127, .18);
+  border-radius: 10px;
+
+  background:
+    linear-gradient(120deg, rgba(255,255,255,.045), transparent 65%),
+    rgba(21, 23, 28, .72);
+
+  box-shadow: 0 8px 25px rgba(0,0,0,.16);
+
+  transition:
+    transform .25s ease,
+    border-color .25s ease,
+    background .25s ease;
+}
+
+.feature-card:active {
+  transform: scale(1.025);
+  border-color: rgba(208, 183, 127, .65);
+  background-color: #1b1d22;
+}
+
+.feature-icon {
+  width: 52px;
+  height: 52px;
+  flex: 0 0 52px;
+
+  display: grid;
+  place-items: center;
+
+  border: 1px solid rgba(208,183,127,.25);
+  border-radius: 8px;
+
+  background: rgba(255,255,255,.035);
+}
+
+.feature-icon svg {
+  width: 26px;
+  height: 26px;
+  stroke: var(--gold-light);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.feature-divider {
+  width: 1px;
+  height: 48px;
+  flex: 0 0 1px;
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    var(--gold),
+    transparent
+  );
+}
+
+.feature-content {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.feature-content sup {
+  color: var(--gold);
+  font: 9px 'DM Mono';
+  letter-spacing: 1.2px;
+}
+
+.feature-content b {
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--text);
+}
+
+.feature-content small {
+  font-size: 11px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+@media (hover: hover) {
+  .feature-card:hover {
+    transform: scale(1.025);
+    border-color: rgba(208,183,127,.65);
+    background-color: #1b1d22;
+  }
+}
