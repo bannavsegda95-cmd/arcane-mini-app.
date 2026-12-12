@@ -147,18 +147,21 @@
 </section>
 
 
+
 <section id="account" class="screen">
+
   <div class="section-head">
     <span>03 / ЛИЧНЫЙ КАБИНЕТ</span>
     <h2>ТВОЙ <i>АККАУНТ.</i></h2>
   </div>
 
-  <div class="panel">
+  <div class="panel account-panel">
     <small>ПОЛЬЗОВАТЕЛЬ</small>
     <h3 id="username">Пользователь Telegram</h3>
-<small style="display:block;margin-top:6px;color:#92939A">
-  Telegram ID: <span id="telegram-id">Загрузка...</span>
-</small>
+
+    <div class="telegram-id">
+      ID: <span id="telegram-id">Загрузка...</span>
+    </div>
 
     <div class="account-row">
       <span>Статус подписки</span>
@@ -176,13 +179,16 @@
     </div>
   </div>
 
-  <div class="panel">
+  <div class="panel connection-panel">
     <small>ТВОЁ ПОДКЛЮЧЕНИЕ</small>
     <h3 id="key-status">Проверяем доступ...</h3>
-    <button id="copy-key" class="featured" disabled>
+
+    <button id="copy-key" class="outline" disabled>
       СКОПИРОВАТЬ ССЫЛКУ
+      <span class="arrow">↗</span>
     </button>
-  
+  </div>
+
 </section>
 
 
