@@ -565,37 +565,76 @@ button {
   line-height: 1.6;
 }
 
-/* ARCANE — OBSIDIAN AURORA */
+
+/* ARCANE — LIQUID CHROME */
+
+body {
+  position: relative;
+  background: #090A0D !important;
+  overflow-x: hidden;
+}
 
 body::before {
   content: "";
   position: fixed;
-  inset: -60%;
+  inset: -100% -40%;
   z-index: 0;
   pointer-events: none;
 
   background:
-    radial-gradient(ellipse at 20% 25%,
-      rgba(35, 75, 130, .34), transparent 38%),
-    radial-gradient(ellipse at 75% 35%,
-      rgba(91, 55, 130, .28), transparent 40%),
-    radial-gradient(ellipse at 55% 80%,
-      rgba(35, 105, 115, .25), transparent 42%),
-    radial-gradient(ellipse at 90% 85%,
-      rgba(125, 125, 145, .16), transparent 35%);
+    linear-gradient(
+      175deg,
+      transparent 35%,
+      rgba(100, 125, 155, .08) 39%,
+      rgba(190, 205, 220, .20) 41%,
+      rgba(65, 85, 115, .12) 44%,
+      transparent 49%
+    ),
+    linear-gradient(
+      170deg,
+      transparent 48%,
+      rgba(150, 165, 185, .13) 51%,
+      rgba(210, 220, 230, .19) 53%,
+      transparent 57%
+    ),
+    linear-gradient(
+      185deg,
+      transparent 60%,
+      rgba(45, 75, 115, .18) 64%,
+      rgba(130, 150, 175, .13) 66%,
+      transparent 70%
+    );
 
-  filter: blur(55px);
-  animation: arcaneAurora 12s ease-in-out infinite alternate;
+  background-size: 100% 100%;
+  filter: blur(24px);
+  animation: liquidFlow 13s linear infinite;
 }
 
-@keyframes arcaneAurora {
-  0% {
-    transform: translate(-8%, -5%) rotate(0deg) scale(1);
+.shell {
+  position: relative;
+  z-index: 1;
+}
+
+nav {
+  z-index: 5;
+}
+
+#toast {
+  z-index: 10;
+}
+
+@keyframes liquidFlow {
+  from {
+    transform: translateY(-18%) skewX(-5deg);
   }
-  50% {
-    transform: translate(7%, 4%) rotate(8deg) scale(1.12);
-  }
-  100% {
-    transform: translate(-3%, 9%) rotate(-7deg) scale(1.08);
+  to {
+    transform: translateY(18%) skewX(5deg);
   }
 }
+
+@media (prefers-reduced-motion: reduce) {
+  body::before {
+    animation: none;
+  }
+}
+
