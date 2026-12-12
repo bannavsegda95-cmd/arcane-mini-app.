@@ -769,3 +769,10 @@ nav {
   font-size: 10px;
   line-height: 1.4;
 }
+
+#home footer {
+  margin-top: 0 !important;
+  padding-top: 10px !important;
+  position: relative;
+  top: -25px;
+}
