@@ -566,48 +566,45 @@ button {
 }
 
 
-/* ARCANE — LIQUID CHROME */
 
-body {
-  position: relative;
-  background: #090A0D !important;
-  overflow-x: hidden;
-}
+/* ARCANE — DIGITAL RAIN */
 
 body::before {
   content: "";
   position: fixed;
-  inset: -100% -40%;
+  inset: 0;
   z-index: 0;
   pointer-events: none;
 
-  background:
+  background-image:
     linear-gradient(
-      175deg,
-      transparent 35%,
-      rgba(100, 125, 155, .08) 39%,
-      rgba(190, 205, 220, .20) 41%,
-      rgba(65, 85, 115, .12) 44%,
-      transparent 49%
+      180deg,
+      transparent 0%,
+      rgba(160, 190, 220, .02) 25%,
+      rgba(190, 210, 235, .24) 48%,
+      rgba(100, 145, 190, .08) 55%,
+      transparent 75%
     ),
     linear-gradient(
-      170deg,
-      transparent 48%,
-      rgba(150, 165, 185, .13) 51%,
-      rgba(210, 220, 230, .19) 53%,
-      transparent 57%
+      180deg,
+      transparent 10%,
+      rgba(180, 200, 225, .16) 35%,
+      transparent 65%
     ),
     linear-gradient(
-      185deg,
-      transparent 60%,
-      rgba(45, 75, 115, .18) 64%,
-      rgba(130, 150, 175, .13) 66%,
+      180deg,
+      transparent 20%,
+      rgba(90, 135, 185, .2) 45%,
       transparent 70%
     );
 
-  background-size: 100% 100%;
-  filter: blur(24px);
-  animation: liquidFlow 13s linear infinite;
+  background-size: 3px 190px, 2px 130px, 4px 240px;
+  background-repeat: repeat;
+  background-position: 10% 0, 48% -100px, 85% -200px;
+
+  opacity: .8;
+  filter: blur(1px);
+  animation: digitalRain 7s linear infinite;
 }
 
 .shell {
@@ -623,20 +620,15 @@ nav {
   z-index: 10;
 }
 
-@keyframes liquidFlow {
+@keyframes digitalRain {
   from {
-    transform: translateY(-18%) skewX(-5deg);
+    background-position: 10% -190px, 48% -230px, 85% -440px;
   }
   to {
-    transform: translateY(18%) skewX(5deg);
+    background-position: 10% 190px, 48% 130px, 85% 240px;
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  body::before {
-    animation: none;
-  }
-}
 
 
 
