@@ -34,10 +34,8 @@ document.querySelectorAll('[data-go]').forEach(x => {
 
 const u = tg?.initDataUnsafe?.user;
 
-if (u) {
-  document.getElementById('username').textContent =
-    [u.first_name, u.last_name].filter(Boolean).join(' ') ||
-    'Пользователь Telegram';
+if (u) { 
+  document.getElementById('telegram-id').textContent = u.id;
 
   console.log('ARCANE Telegram ID:', u.id);
 }
