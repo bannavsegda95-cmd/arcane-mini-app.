@@ -506,4 +506,31 @@ button {
   letter-spacing: .5px;
 }
 
+/* ARCANE — обновление главного экрана */
+
+#home {
+  padding-top: 20px;
+}
+
+#home .hero {
+  padding: 28px 0 32px;
+}
+
+#home h1 {
+  font-size: clamp(42px, 10.5vw, 58px);
+  line-height: .96;
+  letter-spacing: -2.8px;
+  margin: 20px 0 18px;
+}
+
+#home .hero p {
+  font-size: 14px;
+  line-height: 1.7;
+  max-width: 95%;
+}
+
+#home .light {
+  min-height: 68px;
+  margin-top: 22px;
+}
 
