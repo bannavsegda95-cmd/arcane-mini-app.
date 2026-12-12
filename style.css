@@ -506,14 +506,15 @@ button {
   letter-spacing: .5px;
 }
 
-/* ARCANE — обновление главного экрана */
+
+/* ARCANE — обновлённый главный экран */
 
 #home {
   padding-top: 20px;
 }
 
 #home .hero {
-  padding: 28px 0 32px;
+  padding: 28px 0 26px;
 }
 
 #home h1 {
@@ -530,39 +531,95 @@ button {
 }
 
 #home .light {
-  min-height: 68px;
-  margin-top: 22px;
+  min-height: 60px;
+  margin-top: 18px;
 }
 
-#home .grid {
-  background: linear-gradient(
-    145deg,
-    rgba(182, 154, 98, .035),
-    rgba(21, 23, 28, .5)
-  );
+/* Компактные карточки */
+
+#home .feature-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  border: none;
+  background: transparent;
 }
 
-#home article {
-  min-height: 155px;
-  padding: 22px 18px;
-  gap: 15px;
-  transition: background .25s ease;
+#home .feature-card {
+  min-width: 0;
+  min-height: 145px;
+  padding: 14px 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 9px;
+  text-align: center;
+  border: 1px solid rgba(182,154,98,.24);
+  border-radius: 12px;
+  background: linear-gradient(145deg, #1B1D22, #111317);
+  transition: transform .2s ease, border-color .2s ease;
 }
 
-#home article sup {
-  font-size: 11px;
-  letter-spacing: 2px;
+#home .feature-icon {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  margin: 0 auto;
+  border: 1px solid rgba(208,183,127,.3);
+  border-radius: 9px;
+  background: rgba(208,183,127,.06);
 }
 
-#home article b {
-  font-size: 15px;
-  line-height: 1.55;
-  font-weight: 700;
+#home .feature-icon svg {
+  width: 22px;
+  height: 22px;
+  stroke: var(--gold-light);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
-#home article small {
-  font-size: 11px;
-  line-height: 1.6;
+#home .feature-divider,
+#home .feature-content sup {
+  display: none;
+}
+
+#home .feature-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+}
+
+#home .feature-content b {
+  font-size: 12px;
+  line-height: 1.35;
+}
+
+#home .feature-content small {
+  font-size: 10px;
+  line-height: 1.35;
+}
+
+#home .feature-card:active {
+  transform: scale(1.025);
+  border-color: var(--gold);
+}
+
+@media (hover: hover) {
+  #home .feature-card:hover {
+    transform: scale(1.025);
+    border-color: var(--gold);
+  }
+}
+
+/* Футер */
+
+#home footer {
+  padding: 18px 0 24px;
+  margin-top: 8px;
 }
 
 
