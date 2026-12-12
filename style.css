@@ -564,3 +564,34 @@ button {
   font-size: 11px;
   line-height: 1.6;
 }
+
+/* ARCANE — OBSIDIAN GOLD FLOW */
+
+body {
+  background:
+    radial-gradient(
+      ellipse at 20% 20%,
+      rgba(182, 154, 98, .13),
+      transparent 45%
+    ),
+    radial-gradient(
+      ellipse at 85% 65%,
+      rgba(182, 154, 98, .09),
+      transparent 45%
+    ),
+    var(--bg);
+  background-size: 180% 180%;
+  animation: goldFlow 18s ease-in-out infinite alternate;
+}
+
+@keyframes goldFlow {
+  0% {
+    background-position: 0% 0%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 100%;
+  }
+}
