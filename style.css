@@ -565,33 +565,53 @@ button {
   line-height: 1.6;
 }
 
-/* ARCANE — OBSIDIAN GOLD FLOW */
+/* ARCANE — GOLD FLOW BACKGROUND */
 
 body {
-  background:
-    radial-gradient(
-      ellipse at 20% 20%,
-      rgba(182, 154, 98, .13),
-      transparent 45%
-    ),
-    radial-gradient(
-      ellipse at 85% 65%,
-      rgba(182, 154, 98, .09),
-      transparent 45%
-    ),
-    var(--bg);
-  background-size: 180% 180%;
-  animation: goldFlow 18s ease-in-out infinite alternate;
+  position: relative;
+  background: #0B0C0F !important;
 }
 
-@keyframes goldFlow {
+body::before {
+  content: "";
+  position: fixed;
+  inset: -50%;
+  z-index: 0;
+  pointer-events: none;
+
+  background:
+    radial-gradient(ellipse at 30% 30%,
+      rgba(182,154,98,.16), transparent 35%),
+    radial-gradient(ellipse at 70% 65%,
+      rgba(208,183,127,.12), transparent 38%),
+    radial-gradient(ellipse at 50% 90%,
+      rgba(146,119,68,.10), transparent 40%);
+
+  filter: blur(35px);
+  animation: arcaneGlow 16s ease-in-out infinite alternate;
+}
+
+.shell {
+  position: relative;
+  z-index: 1;
+}
+
+nav {
+  z-index: 5;
+}
+
+#toast {
+  z-index: 10;
+}
+
+@keyframes arcaneGlow {
   0% {
-    background-position: 0% 0%;
+    transform: translate(-5%, -4%) scale(1);
   }
   50% {
-    background-position: 100% 50%;
+    transform: translate(5%, 3%) scale(1.12);
   }
   100% {
-    background-position: 0% 100%;
+    transform: translate(-2%, 6%) scale(1.05);
   }
 }
