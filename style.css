@@ -437,3 +437,73 @@ button {
   color: #D0B77F;
 }
 
+
+/* ARCANE — личный кабинет */
+
+.section-head {
+  margin-bottom: 28px;
+}
+
+.section-head span {
+  font: 10px 'DM Mono';
+  letter-spacing: 1.5px;
+  color: var(--muted);
+}
+
+.account-panel {
+  border-radius: 4px;
+  padding: 22px;
+  margin-top: 0;
+  background:
+    linear-gradient(145deg, rgba(182,154,98,.08), transparent 55%),
+    var(--panel);
+}
+
+.account-panel h3 {
+  font-size: 22px;
+  margin: 14px 0 8px;
+}
+
+.telegram-id {
+  color: var(--muted);
+  font: 11px 'DM Mono';
+  margin-bottom: 24px;
+}
+
+.account-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 0;
+  border-top: 1px solid var(--line);
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.account-row b {
+  color: var(--gold-light);
+  text-align: right;
+}
+
+.connection-panel {
+  border-radius: 4px;
+  padding: 22px;
+  background: var(--panel);
+}
+
+.connection-panel h3 {
+  font-size: 19px;
+  line-height: 1.4;
+  margin: 16px 0 24px;
+}
+
+.connection-panel .outline {
+  margin-top: 0;
+  border-color: var(--gold-dark);
+  border-radius: 2px;
+  font-size: 11px;
+  letter-spacing: .5px;
+}
+
+
