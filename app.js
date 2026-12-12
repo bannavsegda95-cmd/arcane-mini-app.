@@ -1,71 +1,99 @@
 
 const tg = window.Telegram?.WebApp;
 
+// TELEGRAM
+
 if (tg) {
   tg.ready();
   tg.expand();
 
   try {
-    tg.setHeaderColor('#09090b');
-    tg.setBackgroundColor('#09090b');
+    tg.setHeaderColor('#F3F1EC');
+    tg.setBackgroundColor('#F3F1EC');
   } catch (e) {}
 }
 
+// ПЕРЕКЛЮЧЕНИЕ ЭКРАНОВ
+
 const screens = [...document.querySelectorAll('.screen')];
-const tabs = [...document.querySelectorAll('.tab')];
+const tabs = [...document.querySelectorAll('.nav-item')];
 
 function show(id) {
-  screens.forEach(x => x.classList.toggle('active', x.id === id));
-  tabs.forEach(x => x.classList.toggle('active', x.dataset.tab === id));
-  window.scrollTo(0, 0);
+  const target = document.getElementById(id);
+
+  if (!target || !target.classList.contains('screen')) return;
+
+  screens.forEach(screen => {
+    screen.classList.toggle('active', screen.id === id);
+  });
+
+  tabs.forEach(tab => {
+    tab.classList.toggle('active', tab.dataset.tab === id);
+  });
+
+  window.scrollTo({ top: 0, behavior: 'smooth' });
 
   if (id === 'account') {
     loadAccount();
   }
 }
 
-tabs.forEach(x => {
-  x.onclick = () => show(x.dataset.tab);
+document.querySelectorAll('[data-tab]').forEach(element => {
+  element.addEventListener('click', event => {
+    event.preventDefault();
+    show(element.dataset.tab);
+  });
 });
 
-document.querySelectorAll('[data-go]').forEach(x => {
-  x.onclick = () => show(x.dataset.go);
-});
+// ДАННЫЕ TELEGRAM
 
 const u = tg?.initDataUnsafe?.user;
+
+const username = document.getElementById('username');
+const telegramId = document.getElementById('telegram-id');
+const device = document.getElementById('device');
 
 if (u) {
   const name = [u.first_name, u.last_name]
     .filter(Boolean)
     .join(' ');
 
-  document.getElementById('username').textContent =
+  username.textContent =
     name || u.username || 'Пользователь Telegram';
 
-  document.getElementById('telegram-id').textContent = u.id;
+  telegramId.textContent = u.id;
+} else {
+  username.textContent = 'Пользователь Telegram';
+  telegramId.textContent = 'Откройте через Telegram';
 }
 
-document.getElementById('device').textContent =
+device.textContent =
   /iPhone|iPad/i.test(navigator.userAgent) ? 'iOS' :
-  /Android/i.test(navigator.userAgent) ? 'Android' : 'Web';
+  /Android/i.test(navigator.userAgent) ? 'Android' :
+  'Web';
 
-let timer;
+// УВЕДОМЛЕНИЯ
 
-function toast(s) {
-  const t = document.getElementById('toast');
-  if (!t) return;
+let toastTimer;
 
-  t.textContent = s;
-  t.classList.add('show');
+function toast(message) {
+  const element = document.getElementById('toast');
 
-  clearTimeout(timer);
-  timer = setTimeout(() => t.classList.remove('show'), 3000);
+  if (!element) return;
+
+  element.textContent = message;
+  element.classList.add('show');
+
+  clearTimeout(toastTimer);
+
+  toastTimer = setTimeout(() => {
+    element.classList.remove('show');
+  }, 3000);
 }
 
 // ЛИЧНЫЙ КАБИНЕТ
 
 let subscriptionUrl = '';
-let accountLoaded = false;
 
 function formatDate(value) {
   if (!value) return '—';
@@ -99,32 +127,30 @@ async function loadAccount() {
   expiry.textContent = '—';
   keyStatus.textContent = 'Проверяем доступ...';
   copyButton.disabled = true;
+  subscriptionUrl = '';
 
   try {
     const response = await fetch(
-  `https://arcane-mini-app.vercel.app/api/account?user_id=${encodeURIComponent(u.id)}`,
-  {
-    method: 'GET',
-    headers: {
-      'Accept': 'application/json'
-    }
-  }
-);
+      `/api/account?user_id=${encodeURIComponent(u.id)}`,
+      {
+        method: 'GET',
+        headers: {
+          'Accept': 'application/json'
+        }
+      }
+    );
 
     const data = await response.json();
 
     if (response.status === 404) {
       status.textContent = 'Не зарегистрирована';
       keyStatus.textContent = 'Ключ пока не создан';
-      expiry.textContent = '—';
-      subscriptionUrl = '';
       return;
     }
 
     if (response.status === 409) {
       status.textContent = 'Ожидает активации';
       keyStatus.textContent = 'Подключение пока недоступно';
-      subscriptionUrl = '';
       return;
     }
 
@@ -133,6 +159,7 @@ async function loadAccount() {
     }
 
     const expDate = data.exp ? new Date(data.exp) : null;
+
     const active = expDate &&
       !Number.isNaN(expDate.getTime()) &&
       expDate.getTime() > Date.now();
@@ -157,18 +184,17 @@ async function loadAccount() {
       copyButton.disabled = true;
     }
 
-    accountLoaded = true;
-
   } catch (error) {
     status.textContent = 'Не удалось загрузить';
     keyStatus.textContent = error.message || 'Ошибка соединения';
+
     toast('Не удалось загрузить личный кабинет');
   }
 }
 
 // КОПИРОВАНИЕ ССЫЛКИ
 
-document.getElementById('copy-key').onclick = async () => {
+document.getElementById('copy-key').addEventListener('click', async () => {
   if (!subscriptionUrl) {
     toast('Ссылка пока недоступна');
     return;
@@ -179,6 +205,7 @@ document.getElementById('copy-key').onclick = async () => {
     toast('Ссылка скопирована');
   } catch (error) {
     const field = document.createElement('textarea');
+
     field.value = subscriptionUrl;
     document.body.appendChild(field);
     field.select();
@@ -188,18 +215,18 @@ document.getElementById('copy-key').onclick = async () => {
 
     toast(copied ? 'Ссылка скопирована' : 'Не удалось скопировать');
   }
-};
+});
 
 // ОПЛАТА
 
 document.querySelectorAll('[data-plan]').forEach(button => {
-  button.onclick = async () => {
-    const userId = u?.id;
-
-    if (!userId) {
-      toast('Откройте приложение через Telegram.');
+  button.addEventListener('click', async () => {
+    if (!u?.id) {
+      toast('Откройте приложение через Telegram');
       return;
     }
+
+    const days = button.dataset.plan === '6' ? 180 : 365;
 
     button.disabled = true;
     toast('Создаём ссылку на оплату...');
@@ -211,8 +238,8 @@ document.querySelectorAll('[data-plan]').forEach(button => {
           'Content-Type': 'application/json'
         },
         body: JSON.stringify({
-          user_id: userId,
-          days: button.dataset.plan.includes('6') ? 180 : 365
+          user_id: u.id,
+          days
         })
       });
 
@@ -237,20 +264,11 @@ document.querySelectorAll('[data-plan]').forEach(button => {
     } finally {
       button.disabled = false;
     }
-  };
+  });
 });
 
-// ПОДДЕРЖКА
+// ПЕРВИЧНАЯ ЗАГРУЗКА
 
-const SUPPORT_USERNAME = '';
-
-document.getElementById('supportbtn').onclick = () => {
-  SUPPORT_USERNAME
-    ? tg?.openTelegramLink('https://t.me/' + SUPPORT_USERNAME)
-    : toast('Ссылку поддержки добавим перед запуском.');
-};
-
-// Первичная загрузка, если кабинет открыт первым
 if (document.getElementById('account')?.classList.contains('active')) {
   loadAccount();
 }
