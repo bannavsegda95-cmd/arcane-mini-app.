@@ -205,17 +205,14 @@ button {
 }
 
 .art-core {
-  width: 105px;
-  height: 105px;
-  display: grid;
-  place-items: center;
-  border: 1px solid rgba(226,196,134,.65);
-  color: var(--gold-light);
-  font-family: "Manrope", sans-serif;
-  font-size: 67px;
-  font-weight: 400;
-  box-shadow: 0 0 50px rgba(201,164,94,.08), inset 0 0 30px rgba(201,164,94,.06);
-  background: rgba(9,9,9,.7);
+  width: 220px;
+  height: 220px;
+  object-fit: contain;
+  display: block;
+  border: none;
+  background: transparent;
+  box-shadow: none;
+  mix-blend-mode: screen;
 }
 
 .art-caption {
