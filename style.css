@@ -257,7 +257,9 @@ button {
 }
 
 .gold-button span, .outline-button span {
-  font-size: 18px;
+  font-size: 25px;
+  font-weight: 400;
+  line-height: 1;
 }
 
 .hero-footnote {
@@ -351,6 +353,13 @@ button {
   color: var(--gold);
 }
 
+.plan-price-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
 .plan-price {
   margin: 20px 0 17px;
   font-family: "Manrope", sans-serif;
@@ -409,15 +418,15 @@ button {
 }
 
 .popular-tag {
-  position: absolute;
-  top: -1px;
-  right: 18px;
-  padding: 6px 9px;
+  position: static;
+  flex-shrink: 0;
+  padding: 8px 10px;
   color: #17130b;
   background: var(--gold);
-  font-size: 8px;
+  font-size: 9px;
   font-weight: 800;
   letter-spacing: 1px;
+  white-space: nowrap;
 }
 
 .page-note {
