@@ -4,120 +4,119 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-  <meta name="theme-color" content="#08090C">
+  <meta name="theme-color" content="#0B0B0D">
   <title>ARCANE</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <div class="app-shell">
 
   <header class="topbar">
-    <a class="brand" data-tab="home">
-   <span class="brand-symbol"><i></i></span>
-      <span>ARCANE</span>
-    </a>
-    <span class="system-status">● СИСТЕМА АКТИВНА</span>
+    <div class="brand">ARCANE<span>.</span></div>
+    <div class="status"><i></i> Система работает</div>
   </header>
 
   <main>
     <section class="screen active" id="home">
       <div class="hero">
-        <div class="eyebrow">ВАША СЕТЬ. ВАШИ ПРАВИЛА.</div>
-        <div class="hero-object">
-          <div class="orb"></div>
-          <div class="orb-ring"></div>
-          <div class="orb-core"><span></span></div>
-        </div>
-        <h1>Свобода<br><span>без границ.</span></h1>
-        <p class="hero-description">Ваше личное пространство в сети. Без лишнего.</p>
-        <button class="primary-button" data-tab="connection">
-          <span>Перейти к подключению</span><b>→</b>
-        </button>
+        <div class="eyebrow">ВАШ ЛИЧНЫЙ ДОСТУП</div>
+        <h1>Интернет.<br>Без ограничений.</h1>
+        <p>Свободный доступ к сети на ваших условиях.</p>
+        <button class="main-button" data-tab="connection">Моё подключение <span>→</span></button>
       </div>
-      <div class="feature-list">
-        <article class="feature-card"><span>01</span><div><h3>Стабильное соединение</h3><p>Комфортный доступ к сети каждый день.</p></div></article>
-        <article class="feature-card"><span>02</span><div><h3>До 5 устройств</h3><p>Используйте подписку на своих устройствах.</p></div></article>
-        <article class="feature-card"><span>03</span><div><h3>Поддержка</h3><p>Помощь, когда она действительно нужна.</p></div></article>
-      </div>
-    </section>
 
-    <section class="screen" id="connection">
-      <div class="page-heading">
-        <div class="eyebrow">ВАШ ДОСТУП</div>
-        <h1>Подключение</h1>
-        <p>Управляйте своей подпиской и подключением.</p>
+      <div class="section-title">ПРЕИМУЩЕСТВА</div>
+      <div class="feature">
+        <span>01</span>
+        <div><b>Стабильная работа</b><p>Комфортное соединение каждый день.</p></div>
       </div>
-      <div class="info-card connection-card">
-        <div class="info-label">СОСТОЯНИЕ ПОДПИСКИ</div>
-        <h2 id="subscription-status">Проверяем подписку</h2>
-        <div class="info-row"><span>Действует до</span><b id="subscription-expiry">—</b></div>
-        <div class="info-row"><span>Устройство</span><b id="device">—</b></div>
-        <div class="info-row"><span>Ключ доступа</span><b id="key-status">—</b></div>
-        <button class="secondary-button" id="copy-key" disabled>Скопировать ссылку доступа</button>
+      <div class="feature">
+        <span>02</span>
+        <div><b>До 5 устройств</b><p>Используйте доступ на своих устройствах.</p></div>
       </div>
-      <button class="primary-button" data-tab="plans"><span>Выбрать подписку</span><b>→</b></button>
+      <div class="feature">
+        <span>03</span>
+        <div><b>Поддержка</b><p>Помощь по вопросам подключения.</p></div>
+      </div>
     </section>
 
     <section class="screen" id="plans">
       <div class="page-heading">
-        <div class="eyebrow">ПОДПИСКА</div>
-        <h1>Выберите<br>свой срок.</h1>
-        <p>Один платёж — доступ на весь период.</p>
+        <div class="eyebrow">ВЫБОР ПОДПИСКИ</div>
+        <h1>Тарифы</h1>
+        <p>Выберите подходящий срок действия.</p>
       </div>
-      <article class="plan-card">
-        <div class="plan-top">НА 6 МЕСЯЦЕВ</div>
-        <h2>Полгода</h2>
+
+      <article class="plan">
+        <div class="plan-top">6 МЕСЯЦЕВ</div>
         <div class="plan-price">649 ₽</div>
-        <button class="primary-button plan-button" data-plan="6"><span>Выбрать тариф</span><b>→</b></button>
+        <p>Оплата за весь период</p>
+        <button class="main-button plan-button" data-plan="6">Выбрать тариф <span>→</span></button>
       </article>
-      <article class="plan-card featured-plan">
-        <div class="plan-top">НА 12 МЕСЯЦЕВ · ВЫГОДНЕЕ</div>
-        <h2>Целый год</h2>
+
+      <article class="plan">
+        <div class="plan-top">12 МЕСЯЦЕВ</div>
         <div class="plan-price">1 000 ₽</div>
-        <button class="primary-button plan-button" data-plan="12"><span>Выбрать тариф</span><b>→</b></button>
+        <p>Оплата за весь год</p>
+        <button class="main-button plan-button" data-plan="12">Выбрать тариф <span>→</span></button>
       </article>
+    </section>
+
+    <section class="screen" id="connection">
+      <div class="page-heading">
+        <div class="eyebrow">ЛИЧНЫЙ ДОСТУП</div>
+        <h1>Подключение</h1>
+        <p>Информация о вашей подписке.</p>
+      </div>
+
+      <div class="panel">
+        <div class="field">
+          <span>СОСТОЯНИЕ</span>
+          <b id="connection-status">Загрузка...</b>
+        </div>
+        <div class="field">
+          <span>ДЕЙСТВУЕТ ДО</span>
+          <b id="connection-expiry">—</b>
+        </div>
+        <div class="field">
+          <span>УСТРОЙСТВО</span>
+          <b id="device">—</b>
+        </div>
+        <div class="field">
+          <span>КЛЮЧ ДОСТУПА</span>
+          <b id="key-status">—</b>
+        </div>
+        <button class="secondary-button" id="copy-key" disabled>Скопировать ссылку доступа</button>
+      </div>
+      <button class="main-button" data-tab="plans">Выбрать подписку <span>→</span></button>
     </section>
 
     <section class="screen" id="profile">
       <div class="page-heading">
-        <div class="eyebrow">ЛИЧНЫЙ КАБИНЕТ</div>
+        <div class="eyebrow">УЧЁТНАЯ ЗАПИСЬ</div>
         <h1>Профиль</h1>
-        <p>Информация о вашей учётной записи.</p>
       </div>
-      <div class="info-card">
-        <div class="info-label">ПОЛЬЗОВАТЕЛЬ</div>
-        <h2 id="username">Пользователь Telegram</h2>
-        <div class="telegram-id" id="telegram-id">ID: —</div>
-        <div class="info-row"><span>Подписка</span><b id="subscription-status">—</b></div>
-        <div class="info-row"><span>Окончание</span><b id="subscription-expiry">—</b></div>
+      <div class="panel">
+        <div class="field">
+          <span>ПОЛЬЗОВАТЕЛЬ</span>
+          <b id="username">Пользователь Telegram</b>
+        </div>
+        <div class="field">
+          <span>TELEGRAM ID</span>
+          <b id="telegram-id">—</b>
+        </div>
       </div>
-    </section>
-
-    <section class="screen" id="support">
-      <div class="page-heading">
-        <div class="eyebrow">МЫ НА СВЯЗИ</div>
-        <h1>Помощь</h1>
-        <p>Возник вопрос? Напишите в службу поддержки.</p>
-      </div>
-      <div class="support-card">
-        <div class="support-symbol">A</div>
-        <h2>Поддержка ARCANE</h2>
-        <p>Поможем разобраться с подключением и подпиской.</p>
-        <a class="primary-button support-link" href="https://t.me/ArcaneConnectBot">
-          <span>Написать нам</span><b>→</b>
-        </a>
-      </div>
+      <a class="support-link" href="https://t.me/ArcaneConnectBot">Связаться с поддержкой <span>↗</span></a>
     </section>
   </main>
 
   <nav class="bottom-nav">
-    <button class="nav-item active" data-tab="home"><span>⌂</span><small>Главная</small></button>
-    <button class="nav-item" data-tab="connection"><span>◉</span><small>Связь</small></button>
-    <button class="nav-item" data-tab="plans"><span>◇</span><small>Тарифы</small></button>
-    <button class="nav-item" data-tab="profile"><span>○</span><small>Профиль</small></button>
-    <button class="nav-item" data-tab="support"><span>?</span><small>Помощь</small></button>
+    <button class="nav-item active" data-tab="home">Главная</button>
+    <button class="nav-item" data-tab="plans">Подписка</button>
+    <button class="nav-item" data-tab="connection">Подключение</button>
+    <button class="nav-item" data-tab="profile">Профиль</button>
   </nav>
 
   <div class="toast" id="toast"></div>
