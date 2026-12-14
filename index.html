@@ -10,6 +10,124 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
+
+  <style>
+    .contest-prize-card {
+      position: relative;
+      overflow: hidden;
+      padding: 26px 22px;
+      margin: 22px 0 14px;
+      border: 1px solid rgba(201,164,94,.35);
+      border-radius: 18px;
+      background: radial-gradient(circle at 85% 15%, rgba(201,164,94,.17), transparent 42%), linear-gradient(135deg,#191713,#0d0d0c 72%);
+    }
+    .contest-prize-card h2 {
+      margin: 15px 0 7px;
+      color: #e2c486;
+      font: 800 25px/1.15 Manrope,sans-serif;
+      letter-spacing: -.7px;
+    }
+    .contest-prize-card p { margin: 0; color: #a9a39a; font-size: 13px; }
+    .contest-prize-mark {
+      position: absolute;
+      right: 18px;
+      bottom: -27px;
+      color: rgba(226,196,134,.09);
+      font: 800 112px/1 Manrope,sans-serif;
+      pointer-events: none;
+    }
+    .contest-timer-card,.contest-card,.contest-stat {
+      border: 1px solid rgba(201,164,94,.18);
+      border-radius: 16px;
+      background: #11110f;
+    }
+    .contest-timer-card {
+      padding: 20px 16px;
+      text-align: center;
+      margin-bottom: 14px;
+    }
+    .contest-timer {
+      margin: 13px 0 5px;
+      color: #e2c486;
+      font: 800 clamp(22px,6vw,30px)/1.2 Manrope,sans-serif;
+      letter-spacing: 1px;
+      font-variant-numeric: tabular-nums;
+    }
+    .contest-timer-label {
+      color: #777168;
+      font-size: 9px;
+      letter-spacing: 1.1px;
+    }
+    .contest-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .contest-stat {
+      padding: 17px 14px;
+      min-width: 0;
+    }
+    .contest-stat strong {
+      display: block;
+      margin-top: 9px;
+      color: #e2c486;
+      font: 800 25px/1.2 Manrope,sans-serif;
+      overflow-wrap: anywhere;
+    }
+    .contest-card {
+      padding: 19px 17px;
+      margin-bottom: 14px;
+    }
+    .contest-ticket-list {
+      margin-top: 13px;
+      color: #9c958b;
+      font-size: 13px;
+      line-height: 1.8;
+      overflow-wrap: anywhere;
+    }
+    .contest-rule {
+      display: flex;
+      align-items: flex-start;
+      gap: 13px;
+      padding-top: 15px;
+      margin-top: 13px;
+      border-top: 1px solid rgba(201,164,94,.12);
+    }
+    .contest-rule strong {
+      flex: 0 0 28px;
+      color: #c9a45e;
+      font: 700 12px Manrope,sans-serif;
+    }
+    .contest-rule p {
+      margin: 0;
+      color: #c5c0b7;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+    .contest-note {
+      margin: 4px 2px 22px;
+      color: #777168;
+      font-size: 11px;
+      line-height: 1.6;
+    }
+    .bottom-nav {
+      grid-template-columns: repeat(5,minmax(0,1fr));
+    }
+    .bottom-nav .nav-item {
+      min-width: 0;
+      padding-left: 2px;
+      padding-right: 2px;
+    }
+    .bottom-nav .nav-item span {
+      font-size: 9px;
+      white-space: nowrap;
+    }
+    .bottom-nav .nav-item svg {
+      width: 19px;
+      height: 19px;
+    }
+  </style>
 </head>
 <body>
   <div class="app-shell">
@@ -61,70 +179,96 @@
         </div>
       </section>
 
-  
-<section class="screen" id="plans-screen">
-  <div class="page-intro">
-    <span class="eyebrow">ARCANE / ПОДПИСКА</span>
-    <h1>ТВОЙ ДОСТУП<br><em>К СВОБОДЕ.</em></h1>
-    <p>Выбери подходящий срок действия подписки.</p>
-  </div>
+      <section class="screen" id="plans-screen">
+        <div class="page-intro">
+          <span class="eyebrow">ARCANE / ПОДПИСКА</span>
+          <h1>ТВОЙ ДОСТУП<br><em>К СВОБОДЕ.</em></h1>
+          <p>Выбери подходящий срок действия подписки.</p>
+        </div>
 
-  <div class="plan-card">
-    <div class="plan-top">
-      <span>01 / STANDARD</span>
-      <span class="plan-label">6 МЕСЯЦЕВ</span>
-    </div>
+        <div class="plan-card">
+          <div class="plan-top">
+            <span>01 / STANDARD</span>
+            <span class="plan-label">6 МЕСЯЦЕВ</span>
+          </div>
+          <div class="plan-price-row"><div class="plan-price">649 <small>₽</small></div></div>
+          <div class="plan-divider"></div>
+          <div class="plan-detail"><span>Срок действия</span><strong>180 дней</strong></div>
+          <div class="plan-detail"><span>Количество устройств</span><strong>До 5</strong></div>
+          <button class="outline-button" data-plan="180">Выбрать тариф <span>›</span></button>
+        </div>
 
-    <div class="plan-price-row">
-      <div class="plan-price">649 <small>₽</small></div>
-    </div>
+        <div class="plan-card featured-plan">
+          <div class="plan-top">
+            <span>02 / PREMIUM</span>
+            <span class="plan-label">12 МЕСЯЦЕВ</span>
+          </div>
+          <div class="plan-price-row">
+            <div class="plan-price">1 000 <small>₽</small></div>
+            <div class="popular-tag">ВЫГОДНЫЙ ВЫБОР</div>
+          </div>
+          <div class="plan-divider"></div>
+          <div class="plan-detail"><span>Срок действия</span><strong>365 дней</strong></div>
+          <div class="plan-detail"><span>Количество устройств</span><strong>До 5</strong></div>
+          <button class="gold-button" data-plan="365">Выбрать тариф <span>›</span></button>
+        </div>
+        <p class="page-note">Оплата производится за весь выбранный период.</p>
+      </section>
 
-    <div class="plan-divider"></div>
+      <section class="screen" id="contest-screen">
+        <div class="page-intro">
+          <span class="eyebrow">ARCANE / CONTEST</span>
+          <h1>ТВОЙ ШАНС<br><em>ВЫИГРАТЬ.</em></h1>
+          <p>Участвуй в конкурсе ARCANE и получай билеты за новые покупки.</p>
+        </div>
 
-    <div class="plan-detail">
-      <span>Срок действия</span>
-      <strong>180 дней</strong>
-    </div>
-    <div class="plan-detail">
-      <span>Количество устройств</span>
-      <strong>До 5</strong>
-    </div>
+        <div class="contest-prize-card">
+          <span class="eyebrow">ГЛАВНЫЙ ПРИЗ</span>
+          <h2>iPhone 18 Pro Max</h2>
+          <p>Главный приз конкурса ARCANE</p>
+          <span class="contest-prize-mark">A</span>
+        </div>
 
-    <button class="outline-button" data-plan="180">
-      Выбрать тариф <span>›</span>
-    </button>
-  </div>
+        <div class="contest-timer-card">
+          <span class="eyebrow">ДО ЗАВЕРШЕНИЯ КОНКУРСА</span>
+          <div class="contest-timer" id="contest-timer">Дата будет объявлена</div>
+          <span class="contest-timer-label">ОБРАТНЫЙ ОТСЧЁТ ПОЯВИТСЯ ПОСЛЕ ЗАПУСКА</span>
+        </div>
 
-  <div class="plan-card featured-plan">
-    <div class="plan-top">
-      <span>02 / PREMIUM</span>
-      <span class="plan-label">12 МЕСЯЦЕВ</span>
-    </div>
+        <div class="contest-stats">
+          <div class="contest-stat">
+            <span class="eyebrow">ТВОЙ НОМЕР</span>
+            <strong id="contest-number">—</strong>
+          </div>
+          <div class="contest-stat">
+            <span class="eyebrow">ТВОИ БИЛЕТЫ</span>
+            <strong id="contest-tickets">—</strong>
+          </div>
+        </div>
 
-    <div class="plan-price-row">
-      <div class="plan-price">1 000 <small>₽</small></div>
-      <div class="popular-tag">ВЫГОДНЫЙ ВЫБОР</div>
-    </div>
+        <div class="contest-card">
+          <span class="eyebrow">МОИ БИЛЕТЫ</span>
+          <div id="contest-ticket-list" class="contest-ticket-list">Билеты появятся после подтверждения новой покупки.</div>
+        </div>
 
-    <div class="plan-divider"></div>
+        <div class="contest-card">
+          <span class="eyebrow">КАК УЧАСТВОВАТЬ</span>
+          <div class="contest-rule"><strong>01</strong><p>Покупай новую подписку ARCANE.</p></div>
+          <div class="contest-rule"><strong>02</strong><p>После подтверждения покупки получай конкурсные билеты.</p></div>
+          <div class="contest-rule"><strong>03</strong><p>Приглашай друзей и увеличивай свои шансы согласно правилам конкурса.</p></div>
+        </div>
 
-    <div class="plan-detail">
-      <span>Срок действия</span>
-      <strong>365 дней</strong>
-    </div>
-    <div class="plan-detail">
-      <span>Количество устройств</span>
-      <strong>До 5</strong>
-    </div>
+        <div class="contest-card">
+          <span class="eyebrow">ПРИЗОВЫЕ МЕСТА</span>
+          <div class="contest-rule"><strong>01</strong><p>iPhone 18 Pro Max</p></div>
+          <div class="contest-rule"><strong>02</strong><p>Дополнительный приз — будет объявлен</p></div>
+          <div class="contest-rule"><strong>03</strong><p>Дополнительный приз — будет объявлен</p></div>
+          <div class="contest-rule"><strong>04</strong><p>Дополнительный приз — будет объявлен</p></div>
+          <div class="contest-rule"><strong>05</strong><p>Дополнительный приз — будет объявлен</p></div>
+        </div>
 
-    <button class="gold-button" data-plan="365">
-      Выбрать тариф <span>›</span>
-    </button>
-  </div>
-
-  <p class="page-note">Оплата производится за весь выбранный период.</p>
-</section>
-
+        <p class="contest-note">Номер участника и билеты будут отображаться после внесения подтверждённой новой покупки в базу конкурса. Старые покупки в конкурсе не учитываются.</p>
+      </section>
 
       <section class="screen" id="connection-screen">
         <div class="page-intro">
@@ -172,26 +316,31 @@
     </main>
 
     <nav class="bottom-nav">
-  <button class="nav-item active" data-tab="home">
-    <svg viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg>
-    <span>Главная</span>
-  </button>
+      <button class="nav-item active" data-tab="home">
+        <svg viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg>
+        <span>Главная</span>
+      </button>
 
-  <button class="nav-item" data-tab="plans">
-    <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M7 15h4"/></svg>
-    <span>Подписка</span>
-  </button>
+      <button class="nav-item" data-tab="plans">
+        <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M7 15h4"/></svg>
+        <span>Подписка</span>
+      </button>
 
-  <button class="nav-item" data-tab="connection">
-    <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11z"/><path d="m9 12 2 2 4-4"/></svg>
-    <span>Доступ</span>
-  </button>
+      <button class="nav-item" data-tab="contest">
+        <svg viewBox="0 0 24 24"><path d="M8 4h8l2 4-6 9-6-9 2-4z"/><path d="M12 17v4M8 21h8M9 8l3 9 3-9"/></svg>
+        <span>Конкурс</span>
+      </button>
 
-  <button class="nav-item" data-tab="profile">
-    <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
-    <span>Профиль</span>
-  </button>
-</nav>
+      <button class="nav-item" data-tab="connection">
+        <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11z"/><path d="m9 12 2 2 4-4"/></svg>
+        <span>Доступ</span>
+      </button>
+
+      <button class="nav-item" data-tab="profile">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
+        <span>Профиль</span>
+      </button>
+    </nav>
   </div>
 
   <div class="toast" id="toast"></div>
