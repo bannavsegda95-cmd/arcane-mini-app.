@@ -264,7 +264,8 @@ async function loadContest(force = false) {
   if (!tg?.initData) {
     numberElement.textContent = "—";
     ticketsElement.textContent = "—";
-    listElement.textContent = "Открой приложение через Telegram, чтобы увидеть свои билеты.";
+    listElement.textContent =
+      "Открой приложение через Telegram, чтобы увидеть свои билеты.";
     return;
   }
 
@@ -288,7 +289,9 @@ async function loadContest(force = false) {
     const data = await response.json();
 
     if (!response.ok) {
-      throw new Error(data.error || "Не удалось загрузить билеты");
+      throw new Error(
+        `${data.error || "Ошибка"} | Этап: ${data.stage || "неизвестен"} | Код: ${data.status || response.status} | ${data.details || ""}`
+      );
     }
 
     if (!data.participant) {
@@ -321,19 +324,18 @@ async function loadContest(force = false) {
     contestLoaded = true;
 
   } catch (error) {
-  console.error("Contest error:", error);
+    console.error("Contest error:", error);
 
-  numberElement.textContent = "—";
-  ticketsElement.textContent = "—";
+    numberElement.textContent = "—";
+    ticketsElement.textContent = "—";
+    listElement.textContent =
+      error.message || "Не удалось загрузить билеты.";
 
-  listElement.textContent =
-    error.message || "Не удалось загрузить билеты.";
+    showToast("Ошибка загрузки конкурса");
 
-  showToast("Ошибка загрузки конкурса");
-
-} finally {
-  contestLoading = false;
-}
+  } finally {
+    contestLoading = false;
+  }
 }
 
 // Запуск
