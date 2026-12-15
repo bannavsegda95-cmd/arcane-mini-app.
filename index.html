@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -11,189 +12,111 @@
   <link rel="stylesheet" href="style.css">
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
 
-  
-<style>
-  /* Карточка главного приза */
-  .contest-prize-card {
-    position: relative;
-    overflow: hidden;
-    min-height: 170px;
-    padding: 23px 20px;
-    margin: 18px 0 12px;
-    border: 1px solid rgba(201,164,94,.28);
-    border-radius: 12px;
-    background: linear-gradient(120deg,#191713,#100f0d);
-  }
+  <style>
+    .contest-prize-card {
+      position: relative;
+      overflow: hidden;
+      min-height: 170px;
+      padding: 23px 20px;
+      margin: 18px 0 16px;
+      border: 1px solid rgba(201,164,94,.28);
+      border-radius: 12px;
+      background: linear-gradient(120deg,#191713,#100f0d);
+    }
 
-  .contest-prize-card h2 {
-    margin: 20px 0 8px;
-    color: #e2c486;
-    font: 800 23px/1.15 Manrope,sans-serif;
-    letter-spacing: -.7px;
-  }
+    .contest-prize-card h2 {
+      margin: 20px 0 8px;
+      color: #e2c486;
+      font: 800 23px/1.15 Manrope,sans-serif;
+      letter-spacing: -.7px;
+    }
 
-  .contest-prize-card p {
-    margin: 0;
-    color: #a9a39a;
-    font-size: 12px;
-  }
+    .contest-prize-card p {
+      margin: 0;
+      color: #a9a39a;
+      font-size: 12px;
+    }
 
-  .contest-prize-mark {
-    position: absolute;
-    right: 12px;
-    bottom: -22px;
-    color: rgba(226,196,134,.07);
-    font: 800 90px/1 Manrope,sans-serif;
-    pointer-events: none;
-  }
+    .contest-prize-mark {
+      position: absolute;
+      right: 12px;
+      bottom: -22px;
+      color: rgba(226,196,134,.07);
+      font: 800 90px/1 Manrope,sans-serif;
+      pointer-events: none;
+    }
 
-  /* Общий стиль карточек */
-  .contest-timer-card,
-  .contest-card,
-  .contest-stat {
-    border: 1px solid rgba(255,255,255,.09);
-    border-radius: 12px;
-    background: #10100e;
-  }
+    #contest-screen {
+      padding-top: 22px;
+    }
 
-  /* Вкладка конкурса */
-  #contest-screen {
-    padding-top: 22px;
-  }
+    #contest-screen .page-intro {
+      margin-bottom: 22px;
+    }
 
-  #contest-screen .page-intro {
-    margin-bottom: 22px;
-  }
+    #contest-screen .page-intro h1 {
+      margin: 15px 0 10px;
+      font-size: 35px;
+      line-height: 1.12;
+      letter-spacing: -1.5px;
+    }
 
-  #contest-screen .page-intro h1 {
-    margin: 15px 0 10px;
-    font-size: 35px;
-    line-height: 1.12;
-    letter-spacing: -1.5px;
-  }
+    #contest-screen .page-intro p {
+      max-width: 290px;
+      font-size: 12px;
+      line-height: 1.6;
+    }
 
-  #contest-screen .page-intro p {
-    max-width: 290px;
-    font-size: 12px;
-    line-height: 1.6;
-  }
+    #contest-screen .eyebrow {
+      letter-spacing: 1.6px;
+    }
 
-  #contest-screen .eyebrow {
-    letter-spacing: 1.6px;
-  }
+    .contest-timer-card {
+      padding: 25px 12px;
+      margin-bottom: 20px;
+      text-align: center;
+      border: 1px solid rgba(255,255,255,.09);
+      border-radius: 12px;
+      background: #10100e;
+    }
 
-  /* Обратный отсчёт */
-  .contest-timer-card {
-    padding: 20px 12px;
-    margin-bottom: 12px;
-    text-align: center;
-  }
+    .contest-timer {
+      margin: 18px 0 10px;
+      color: #e2c486;
+      font: 800 clamp(22px,6vw,28px)/1.2 Manrope,sans-serif;
+      letter-spacing: .5px;
+      font-variant-numeric: tabular-nums;
+    }
 
-  .contest-timer {
-    margin: 15px 0 8px;
-    color: #e2c486;
-    font: 800 clamp(22px,6vw,28px)/1.2 Manrope,sans-serif;
-    letter-spacing: .5px;
-    font-variant-numeric: tabular-nums;
-  }
+    .contest-timer-label {
+      color: #777168;
+      font-size: 8px;
+      letter-spacing: 1px;
+    }
 
-  .contest-timer-label {
-    color: #777168;
-    font-size: 8px;
-    letter-spacing: 1px;
-  }
+    .bottom-nav {
+      display: flex;
+      justify-content: space-around;
+    }
 
-  /* Номер и билеты */
-  .contest-stats {
-    display: grid;
-    grid-template-columns: repeat(2,minmax(0,1fr));
-    gap: 9px;
-    margin-bottom: 12px;
-  }
+    .bottom-nav .nav-item {
+      min-width: 0;
+      padding-left: 2px;
+      padding-right: 2px;
+    }
 
-  .contest-stat {
-    min-width: 0;
-    padding: 16px 13px;
-  }
+    .bottom-nav .nav-item span {
+      font-size: 9px;
+      white-space: nowrap;
+    }
 
-  .contest-stat strong {
-    display: block;
-    margin-top: 12px;
-    color: #e2c486;
-    font: 800 27px/1.2 Manrope,sans-serif;
-    overflow-wrap: anywhere;
-  }
-
-  /* Остальные информационные блоки */
-  .contest-card {
-    padding: 18px 15px;
-    margin-bottom: 12px;
-  }
-
-  .contest-ticket-list {
-    padding: 12px;
-    margin-top: 14px;
-    border: 1px solid rgba(255,255,255,.08);
-    border-radius: 8px;
-    color: #9c958b;
-    font-size: 12px;
-    line-height: 1.7;
-    overflow-wrap: anywhere;
-  }
-
-  .contest-rule {
-    display: flex;
-    align-items: flex-start;
-    gap: 13px;
-    padding-top: 13px;
-    margin-top: 12px;
-    border-top: 1px solid rgba(255,255,255,.07);
-  }
-
-  .contest-rule strong {
-    flex: 0 0 28px;
-    color: #c9a45e;
-    font: 700 12px Manrope,sans-serif;
-  }
-
-  .contest-rule p {
-    margin: 0;
-    color: #c5c0b7;
-    font-size: 12px;
-    line-height: 1.5;
-  }
-
-  .contest-note {
-    margin: 4px 2px 22px;
-    color: #777168;
-    font-size: 10px;
-    line-height: 1.6;
-  }
-
-  /* Нижняя навигация */
-  .bottom-nav {
-    display: flex;
-    justify-content: space-around;
-  }
-
-  .bottom-nav .nav-item {
-    min-width: 0;
-    padding-left: 2px;
-    padding-right: 2px;
-  }
-
-  .bottom-nav .nav-item span {
-    font-size: 9px;
-    white-space: nowrap;
-  }
-
-  .bottom-nav .nav-item svg {
-    width: 19px;
-    height: 19px;
-  }
-</style>
-
+    .bottom-nav .nav-item svg {
+      width: 19px;
+      height: 19px;
+    }
+  </style>
 </head>
+
 <body>
   <div class="app-shell">
     <header class="topbar">
@@ -284,7 +207,7 @@
         <div class="page-intro">
           <span class="eyebrow">ARCANE / CONTEST</span>
           <h1>ТВОЙ ШАНС<br><em>ВЫИГРАТЬ.</em></h1>
-          <p>Участвуй в конкурсе ARCANE и получай билеты за новые покупки.</p>
+          <p>Главный конкурс ARCANE. Следи за обратным отсчётом.</p>
         </div>
 
         <div class="contest-prize-card">
@@ -296,43 +219,9 @@
 
         <div class="contest-timer-card">
           <span class="eyebrow">ДО ЗАВЕРШЕНИЯ КОНКУРСА</span>
-          <div class="contest-timer" id="contest-timer">Дата будет объявлена</div>
-          <span class="contest-timer-label">ОБРАТНЫЙ ОТСЧЁТ ПОЯВИТСЯ ПОСЛЕ ЗАПУСКА</span>
+          <div class="contest-timer" id="contest-timer">Загрузка...</div>
+          <span class="contest-timer-label">ДНИ · ЧАСЫ · МИНУТЫ · СЕКУНДЫ</span>
         </div>
-
-        <div class="contest-stats">
-          <div class="contest-stat">
-            <span class="eyebrow">ТВОЙ НОМЕР</span>
-            <strong id="contest-number">—</strong>
-          </div>
-          <div class="contest-stat">
-            <span class="eyebrow">ТВОИ БИЛЕТЫ</span>
-            <strong id="contest-tickets">—</strong>
-          </div>
-        </div>
-
-        <div class="contest-card">
-          <span class="eyebrow">МОИ БИЛЕТЫ</span>
-          <div id="contest-ticket-list" class="contest-ticket-list">Билеты появятся после подтверждения новой покупки.</div>
-        </div>
-
-        <div class="contest-card">
-          <span class="eyebrow">КАК УЧАСТВОВАТЬ</span>
-          <div class="contest-rule"><strong>01</strong><p>Покупай новую подписку ARCANE.</p></div>
-          <div class="contest-rule"><strong>02</strong><p>После подтверждения покупки получай конкурсные билеты.</p></div>
-          <div class="contest-rule"><strong>03</strong><p>Приглашай друзей и увеличивай свои шансы согласно правилам конкурса.</p></div>
-        </div>
-
-        <div class="contest-card">
-          <span class="eyebrow">ПРИЗОВЫЕ МЕСТА</span>
-          <div class="contest-rule"><strong>01</strong><p>iPhone 18 Pro Max</p></div>
-          <div class="contest-rule"><strong>02</strong><p>Дополнительный приз — будет объявлен</p></div>
-          <div class="contest-rule"><strong>03</strong><p>Дополнительный приз — будет объявлен</p></div>
-          <div class="contest-rule"><strong>04</strong><p>Дополнительный приз — будет объявлен</p></div>
-          <div class="contest-rule"><strong>05</strong><p>Дополнительный приз — будет объявлен</p></div>
-        </div>
-
-        <p class="contest-note">Номер участника и билеты будут отображаться после внесения подтверждённой новой покупки в базу конкурса. Старые покупки в конкурсе не учитываются.</p>
       </section>
 
       <section class="screen" id="connection-screen">
