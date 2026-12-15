@@ -8,6 +8,8 @@ export default async function handler(req, res) {
     return res.status(405).json({ error: "Method not allowed" });
   }
 
+  let stage = "initialization";
+
   try {
     const { initData } = req.body || {};
 
@@ -16,8 +18,13 @@ export default async function handler(req, res) {
     const supabaseKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
 
     if (!botToken || !supabaseUrl || !supabaseKey) {
-      return res.status(500).json({ error: "Server configuration error" });
+      return res.status(500).json({
+        error: "Missing environment variables",
+        stage
+      });
     }
+
+    stage = "telegram_validation";
 
     if (!initData) {
       return res.status(401).json({ error: "Missing Telegram data" });
@@ -54,7 +61,9 @@ export default async function handler(req, res) {
       received.length !== calculated.length ||
       !crypto.timingSafeEqual(received, calculated)
     ) {
-      return res.status(401).json({ error: "Telegram verification failed" });
+      return res.status(401).json({
+        error: "Telegram verification failed"
+      });
     }
 
     const authDate = Number(params.get("auth_date"));
@@ -75,6 +84,8 @@ export default async function handler(req, res) {
       Authorization: `Bearer ${supabaseKey}`
     };
 
+    stage = "participant_query";
+
     const participantUrl = new URL(
       `${baseUrl}/rest/v1/contest_participants`
     );
@@ -83,12 +94,18 @@ export default async function handler(req, res) {
     participantUrl.searchParams.set("select", "id,participant_number");
 
     const participantResponse = await fetch(participantUrl, { headers });
+    const participantText = await participantResponse.text();
 
     if (!participantResponse.ok) {
-      throw new Error("Participant query failed");
+      return res.status(500).json({
+        error: "Supabase participant query failed",
+        stage,
+        status: participantResponse.status,
+        details: participantText.slice(0, 1000)
+      });
     }
 
-    const participants = await participantResponse.json();
+    const participants = JSON.parse(participantText);
     const participant = participants[0];
 
     if (!participant) {
@@ -100,7 +117,11 @@ export default async function handler(req, res) {
       });
     }
 
-    const ticketsUrl = new URL(`${baseUrl}/rest/v1/contest_tickets`);
+    stage = "tickets_query";
+
+    const ticketsUrl = new URL(
+      `${baseUrl}/rest/v1/contest_tickets`
+    );
 
     ticketsUrl.searchParams.set(
       "participant_id",
@@ -110,12 +131,18 @@ export default async function handler(req, res) {
     ticketsUrl.searchParams.set("order", "created_at.asc");
 
     const ticketsResponse = await fetch(ticketsUrl, { headers });
+    const ticketsText = await ticketsResponse.text();
 
     if (!ticketsResponse.ok) {
-      throw new Error("Tickets query failed");
+      return res.status(500).json({
+        error: "Supabase tickets query failed",
+        stage,
+        status: ticketsResponse.status,
+        details: ticketsText.slice(0, 1000)
+      });
     }
 
-    const tickets = await ticketsResponse.json();
+    const tickets = JSON.parse(ticketsText);
 
     return res.status(200).json({
       participant: true,
@@ -125,10 +152,12 @@ export default async function handler(req, res) {
     });
 
   } catch (error) {
-    console.error("Contest API error:", error);
+    console.error("Contest API error:", stage, error);
 
     return res.status(500).json({
-      error: "Failed to load contest data"
+      error: "Contest API failed",
+      stage,
+      details: error.message
     });
   }
 }
