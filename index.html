@@ -11,123 +11,188 @@
   <link rel="stylesheet" href="style.css">
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
 
-  <style>
-    .contest-prize-card {
-      position: relative;
-      overflow: hidden;
-      padding: 26px 22px;
-      margin: 22px 0 14px;
-      border: 1px solid rgba(201,164,94,.35);
-      border-radius: 18px;
-      background: radial-gradient(circle at 85% 15%, rgba(201,164,94,.17), transparent 42%), linear-gradient(135deg,#191713,#0d0d0c 72%);
-    }
-    .contest-prize-card h2 {
-      margin: 15px 0 7px;
-      color: #e2c486;
-      font: 800 25px/1.15 Manrope,sans-serif;
-      letter-spacing: -.7px;
-    }
-    .contest-prize-card p { margin: 0; color: #a9a39a; font-size: 13px; }
-    .contest-prize-mark {
-      position: absolute;
-      right: 18px;
-      bottom: -27px;
-      color: rgba(226,196,134,.09);
-      font: 800 112px/1 Manrope,sans-serif;
-      pointer-events: none;
-    }
-    .contest-timer-card,.contest-card,.contest-stat {
-      border: 1px solid rgba(201,164,94,.18);
-      border-radius: 16px;
-      background: #11110f;
-    }
-    .contest-timer-card {
-      padding: 20px 16px;
-      text-align: center;
-      margin-bottom: 14px;
-    }
-    .contest-timer {
-      margin: 13px 0 5px;
-      color: #e2c486;
-      font: 800 clamp(22px,6vw,30px)/1.2 Manrope,sans-serif;
-      letter-spacing: 1px;
-      font-variant-numeric: tabular-nums;
-    }
-    .contest-timer-label {
-      color: #777168;
-      font-size: 9px;
-      letter-spacing: 1.1px;
-    }
-    .contest-stats {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-bottom: 14px;
-    }
-    .contest-stat {
-      padding: 17px 14px;
-      min-width: 0;
-    }
-    .contest-stat strong {
-      display: block;
-      margin-top: 9px;
-      color: #e2c486;
-      font: 800 25px/1.2 Manrope,sans-serif;
-      overflow-wrap: anywhere;
-    }
-    .contest-card {
-      padding: 19px 17px;
-      margin-bottom: 14px;
-    }
-    .contest-ticket-list {
-      margin-top: 13px;
-      color: #9c958b;
-      font-size: 13px;
-      line-height: 1.8;
-      overflow-wrap: anywhere;
-    }
-    .contest-rule {
-      display: flex;
-      align-items: flex-start;
-      gap: 13px;
-      padding-top: 15px;
-      margin-top: 13px;
-      border-top: 1px solid rgba(201,164,94,.12);
-    }
-    .contest-rule strong {
-      flex: 0 0 28px;
-      color: #c9a45e;
-      font: 700 12px Manrope,sans-serif;
-    }
-    .contest-rule p {
-      margin: 0;
-      color: #c5c0b7;
-      font-size: 13px;
-      line-height: 1.5;
-    }
-    .contest-note {
-      margin: 4px 2px 22px;
-      color: #777168;
-      font-size: 11px;
-      line-height: 1.6;
-    }
-    .bottom-nav {
-      grid-template-columns: repeat(5,minmax(0,1fr));
-    }
-    .bottom-nav .nav-item {
-      min-width: 0;
-      padding-left: 2px;
-      padding-right: 2px;
-    }
-    .bottom-nav .nav-item span {
-      font-size: 9px;
-      white-space: nowrap;
-    }
-    .bottom-nav .nav-item svg {
-      width: 19px;
-      height: 19px;
-    }
-  </style>
+  
+<style>
+  /* Карточка главного приза */
+  .contest-prize-card {
+    position: relative;
+    overflow: hidden;
+    min-height: 170px;
+    padding: 23px 20px;
+    margin: 18px 0 12px;
+    border: 1px solid rgba(201,164,94,.28);
+    border-radius: 12px;
+    background: linear-gradient(120deg,#191713,#100f0d);
+  }
+
+  .contest-prize-card h2 {
+    margin: 20px 0 8px;
+    color: #e2c486;
+    font: 800 23px/1.15 Manrope,sans-serif;
+    letter-spacing: -.7px;
+  }
+
+  .contest-prize-card p {
+    margin: 0;
+    color: #a9a39a;
+    font-size: 12px;
+  }
+
+  .contest-prize-mark {
+    position: absolute;
+    right: 12px;
+    bottom: -22px;
+    color: rgba(226,196,134,.07);
+    font: 800 90px/1 Manrope,sans-serif;
+    pointer-events: none;
+  }
+
+  /* Общий стиль карточек */
+  .contest-timer-card,
+  .contest-card,
+  .contest-stat {
+    border: 1px solid rgba(255,255,255,.09);
+    border-radius: 12px;
+    background: #10100e;
+  }
+
+  /* Вкладка конкурса */
+  #contest-screen {
+    padding-top: 22px;
+  }
+
+  #contest-screen .page-intro {
+    margin-bottom: 22px;
+  }
+
+  #contest-screen .page-intro h1 {
+    margin: 15px 0 10px;
+    font-size: 35px;
+    line-height: 1.12;
+    letter-spacing: -1.5px;
+  }
+
+  #contest-screen .page-intro p {
+    max-width: 290px;
+    font-size: 12px;
+    line-height: 1.6;
+  }
+
+  #contest-screen .eyebrow {
+    letter-spacing: 1.6px;
+  }
+
+  /* Обратный отсчёт */
+  .contest-timer-card {
+    padding: 20px 12px;
+    margin-bottom: 12px;
+    text-align: center;
+  }
+
+  .contest-timer {
+    margin: 15px 0 8px;
+    color: #e2c486;
+    font: 800 clamp(22px,6vw,28px)/1.2 Manrope,sans-serif;
+    letter-spacing: .5px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .contest-timer-label {
+    color: #777168;
+    font-size: 8px;
+    letter-spacing: 1px;
+  }
+
+  /* Номер и билеты */
+  .contest-stats {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 9px;
+    margin-bottom: 12px;
+  }
+
+  .contest-stat {
+    min-width: 0;
+    padding: 16px 13px;
+  }
+
+  .contest-stat strong {
+    display: block;
+    margin-top: 12px;
+    color: #e2c486;
+    font: 800 27px/1.2 Manrope,sans-serif;
+    overflow-wrap: anywhere;
+  }
+
+  /* Остальные информационные блоки */
+  .contest-card {
+    padding: 18px 15px;
+    margin-bottom: 12px;
+  }
+
+  .contest-ticket-list {
+    padding: 12px;
+    margin-top: 14px;
+    border: 1px solid rgba(255,255,255,.08);
+    border-radius: 8px;
+    color: #9c958b;
+    font-size: 12px;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+  }
+
+  .contest-rule {
+    display: flex;
+    align-items: flex-start;
+    gap: 13px;
+    padding-top: 13px;
+    margin-top: 12px;
+    border-top: 1px solid rgba(255,255,255,.07);
+  }
+
+  .contest-rule strong {
+    flex: 0 0 28px;
+    color: #c9a45e;
+    font: 700 12px Manrope,sans-serif;
+  }
+
+  .contest-rule p {
+    margin: 0;
+    color: #c5c0b7;
+    font-size: 12px;
+    line-height: 1.5;
+  }
+
+  .contest-note {
+    margin: 4px 2px 22px;
+    color: #777168;
+    font-size: 10px;
+    line-height: 1.6;
+  }
+
+  /* Нижняя навигация */
+  .bottom-nav {
+    display: flex;
+    justify-content: space-around;
+  }
+
+  .bottom-nav .nav-item {
+    min-width: 0;
+    padding-left: 2px;
+    padding-right: 2px;
+  }
+
+  .bottom-nav .nav-item span {
+    font-size: 9px;
+    white-space: nowrap;
+  }
+
+  .bottom-nav .nav-item svg {
+    width: 19px;
+    height: 19px;
+  }
+</style>
+
 </head>
 <body>
   <div class="app-shell">
