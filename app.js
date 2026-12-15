@@ -321,17 +321,19 @@ async function loadContest(force = false) {
     contestLoaded = true;
 
   } catch (error) {
-    console.error("Contest error:", error);
+  console.error("Contest error:", error);
 
-    numberElement.textContent = "—";
-    ticketsElement.textContent = "—";
-    listElement.textContent = "Не удалось загрузить билеты. Попробуй обновить позже.";
+  numberElement.textContent = "—";
+  ticketsElement.textContent = "—";
 
-    showToast("Ошибка загрузки конкурса");
+  listElement.textContent =
+    error.message || "Не удалось загрузить билеты.";
 
-  } finally {
-    contestLoading = false;
-  }
+  showToast("Ошибка загрузки конкурса");
+
+} finally {
+  contestLoading = false;
+}
 }
 
 // Запуск
