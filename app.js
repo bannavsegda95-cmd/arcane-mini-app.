@@ -1,3 +1,4 @@
+
 const tg = window.Telegram?.WebApp;
 
 if (tg) {
@@ -9,8 +10,14 @@ if (tg) {
 
 const user = tg?.initDataUnsafe?.user || {};
 let subscriptionUrl = "";
+let contestLoaded = false;
+let contestLoading = false;
+let contestTimerInterval = null;
 
 const $ = (id) => document.getElementById(id);
+
+// Дата окончания: 13 февраля 2027, 15:00 МСК
+const CONTEST_END = new Date("2027-02-13T15:00:00+03:00").getTime();
 
 function showToast(message) {
   const toast = $("toast");
@@ -35,6 +42,11 @@ function switchTab(tab) {
   if (screen) screen.classList.add("active");
 
   if (tab === "connection") loadAccount();
+
+  if (tab === "contest") {
+    startContestTimer();
+    loadContest();
+  }
 }
 
 document.querySelectorAll("[data-tab]").forEach(button => {
@@ -43,17 +55,19 @@ document.querySelectorAll("[data-tab]").forEach(button => {
   });
 });
 
+// Профиль
 function setupProfile() {
   const firstName = user.first_name || "";
   const lastName = user.last_name || "";
   const fullName = `${firstName} ${lastName}`.trim() || "Пользователь";
   const username = user.username ? `@${user.username}` : "Не указан";
 
-  $("username").textContent = fullName;
-  $("profile-username").textContent = username;
-  $("telegram-id").textContent = user.id || "—";
+  if ($("username")) $("username").textContent = fullName;
+  if ($("profile-username")) $("profile-username").textContent = username;
+  if ($("telegram-id")) $("telegram-id").textContent = user.id || "—";
 }
 
+// Форматирование даты
 function formatDate(value) {
   if (!value) return "Не указано";
 
@@ -74,14 +88,19 @@ function formatDate(value) {
   });
 }
 
+// Подписка
 async function loadAccount() {
   if (!user.id) {
-    $("connection-status").textContent = "Открой через Telegram";
-    $("key-status").textContent = "Недоступно";
+    if ($("connection-status")) {
+      $("connection-status").textContent = "Открой через Telegram";
+    }
+    if ($("key-status")) $("key-status").textContent = "Недоступно";
     return;
   }
 
-  $("connection-status").textContent = "Загрузка...";
+  if ($("connection-status")) {
+    $("connection-status").textContent = "Загрузка...";
+  }
 
   try {
     const response = await fetch(
@@ -112,32 +131,40 @@ async function loadAccount() {
 
   } catch (error) {
     console.error("Account error:", error);
-    $("connection-status").textContent = "Ошибка загрузки";
-    $("key-status").textContent = "Попробуй позже";
+
+    if ($("connection-status")) {
+      $("connection-status").textContent = "Ошибка загрузки";
+    }
+    if ($("key-status")) $("key-status").textContent = "Попробуй позже";
+
     showToast("Не удалось загрузить данные");
   }
 }
 
-$("copy-key").addEventListener("click", async () => {
-  if (!subscriptionUrl) {
-    showToast("Ключ пока недоступен");
-    return;
-  }
+// Копирование ключа
+if ($("copy-key")) {
+  $("copy-key").addEventListener("click", async () => {
+    if (!subscriptionUrl) {
+      showToast("Ключ пока недоступен");
+      return;
+    }
 
-  try {
-    await navigator.clipboard.writeText(subscriptionUrl);
-    showToast("Ключ скопирован");
-  } catch {
-    const field = document.createElement("textarea");
-    field.value = subscriptionUrl;
-    document.body.appendChild(field);
-    field.select();
-    document.execCommand("copy");
-    field.remove();
-    showToast("Ключ скопирован");
-  }
-});
+    try {
+      await navigator.clipboard.writeText(subscriptionUrl);
+      showToast("Ключ скопирован");
+    } catch {
+      const field = document.createElement("textarea");
+      field.value = subscriptionUrl;
+      document.body.appendChild(field);
+      field.select();
+      document.execCommand("copy");
+      field.remove();
+      showToast("Ключ скопирован");
+    }
+  });
+}
 
+// Создание платежа
 document.querySelectorAll("[data-plan]").forEach(button => {
   button.addEventListener("click", async () => {
     const days = Number(button.dataset.plan);
@@ -186,5 +213,127 @@ document.querySelectorAll("[data-plan]").forEach(button => {
   });
 });
 
+// Обратный отсчёт конкурса
+function startContestTimer() {
+  const timer = $("contest-timer");
+  const label = document.querySelector(".contest-timer-label");
+
+  if (!timer) return;
+
+  if (contestTimerInterval) {
+    clearInterval(contestTimerInterval);
+  }
+
+  function updateTimer() {
+    const difference = CONTEST_END - Date.now();
+
+    if (difference <= 0) {
+      timer.textContent = "КОНКУРС ЗАВЕРШЁН";
+      if (label) label.textContent = "СПАСИБО ЗА УЧАСТИЕ";
+      clearInterval(contestTimerInterval);
+      return;
+    }
+
+    const days = Math.floor(difference / 86400000);
+    const hours = Math.floor((difference % 86400000) / 3600000);
+    const minutes = Math.floor((difference % 3600000) / 60000);
+    const seconds = Math.floor((difference % 60000) / 1000);
+
+    timer.textContent =
+      `${days}д ${String(hours).padStart(2, "0")}:` +
+      `${String(minutes).padStart(2, "0")}:` +
+      `${String(seconds).padStart(2, "0")}`;
+
+    if (label) label.textContent = "ДНИ · ЧАСЫ · МИНУТЫ · СЕКУНДЫ";
+  }
+
+  updateTimer();
+  contestTimerInterval = setInterval(updateTimer, 1000);
+}
+
+// Загрузка конкурсных билетов
+async function loadContest(force = false) {
+  if (contestLoading || (contestLoaded && !force)) return;
+
+  const numberElement = $("contest-number");
+  const ticketsElement = $("contest-tickets");
+  const listElement = $("contest-ticket-list");
+
+  if (!numberElement || !ticketsElement || !listElement) return;
+
+  if (!tg?.initData) {
+    numberElement.textContent = "—";
+    ticketsElement.textContent = "—";
+    listElement.textContent = "Открой приложение через Telegram, чтобы увидеть свои билеты.";
+    return;
+  }
+
+  contestLoading = true;
+
+  numberElement.textContent = "…";
+  ticketsElement.textContent = "…";
+  listElement.textContent = "Загружаем твои билеты...";
+
+  try {
+    const response = await fetch("/api/contest", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        initData: tg.initData
+      })
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error(data.error || "Не удалось загрузить билеты");
+    }
+
+    if (!data.participant) {
+      numberElement.textContent = "—";
+      ticketsElement.textContent = "0";
+      listElement.textContent =
+        "Ты пока не участвуешь в конкурсе. Билеты появятся после подтверждения новой покупки.";
+      contestLoaded = true;
+      return;
+    }
+
+    const participantNumber = String(data.participant_number)
+      .padStart(6, "0");
+
+    numberElement.textContent = participantNumber;
+    ticketsElement.textContent = data.ticket_count ?? 0;
+
+    if (Array.isArray(data.tickets) && data.tickets.length > 0) {
+      listElement.replaceChildren();
+
+      data.tickets.forEach(ticket => {
+        const item = document.createElement("div");
+        item.textContent = ticket.ticket_code;
+        listElement.appendChild(item);
+      });
+    } else {
+      listElement.textContent = "Пока билетов нет.";
+    }
+
+    contestLoaded = true;
+
+  } catch (error) {
+    console.error("Contest error:", error);
+
+    numberElement.textContent = "—";
+    ticketsElement.textContent = "—";
+    listElement.textContent = "Не удалось загрузить билеты. Попробуй обновить позже.";
+
+    showToast("Ошибка загрузки конкурса");
+
+  } finally {
+    contestLoading = false;
+  }
+}
+
+// Запуск
 setupProfile();
 loadAccount();
