@@ -69,7 +69,9 @@ export default async function handler(req, res) {
     const authDate = Number(params.get("auth_date"));
 
     if (!authDate || Date.now() / 1000 - authDate > 86400) {
-      return res.status(401).json({ error: "Telegram data expired" });
+      return res.status(401).json({
+        error: "Telegram data expired"
+      });
     }
 
     const user = JSON.parse(params.get("user") || "{}");
@@ -79,11 +81,13 @@ export default async function handler(req, res) {
     }
 
     const baseUrl = supabaseUrl.replace(/\/$/, "");
+
     const headers = {
       apikey: supabaseKey,
       Authorization: `Bearer ${supabaseKey}`
     };
 
+    // Поиск участника
     stage = "participant_query";
 
     const participantUrl = new URL(
@@ -97,6 +101,8 @@ export default async function handler(req, res) {
     const participantText = await participantResponse.text();
 
     if (!participantResponse.ok) {
+      console.error("Supabase participant error:", participantText);
+
       return res.status(500).json({
         error: "Supabase participant query failed",
         stage,
@@ -117,6 +123,7 @@ export default async function handler(req, res) {
       });
     }
 
+    // Загрузка билетов
     stage = "tickets_query";
 
     const ticketsUrl = new URL(
@@ -134,6 +141,8 @@ export default async function handler(req, res) {
     const ticketsText = await ticketsResponse.text();
 
     if (!ticketsResponse.ok) {
+      console.error("Supabase tickets error:", ticketsText);
+
       return res.status(500).json({
         error: "Supabase tickets query failed",
         stage,
